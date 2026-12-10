@@ -1,6 +1,6 @@
 {
-  "name": "Ledger — Interview Prep System",
-  "short_name": "Ledger",
+  "name": "Interview Prep Coach",
+  "short_name": "Prep Coach",
   "description": "Spaced-repetition tracker, weak-pattern dashboard, and mock-interview trainer for coding interview prep.",
   "start_url": "./index.html",
   "scope": "./",

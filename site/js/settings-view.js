@@ -6,6 +6,7 @@
 // footprint, the fault log and the import inspector all exist so that when
 // something goes wrong you can see what, rather than being told to try again.
 
+import { APP_NAME } from "./app-name.js";
 import {
   parseBoxIntervals, validateBoxIntervals, syncFootprint, formatBytes,
   dayTimerElapsedMs, dayTimerAdjustmentMin, adjustDayTimer,
@@ -441,7 +442,7 @@ ${local ? storageCardHtml(store) : githubCardHtml(cfg)}
       <h2 id="set-app" tabindex="-1">This app</h2>
       <div class="card version-card">
         <div class="row space-between" style="align-items:baseline;flex-wrap:wrap;gap:0.5rem">
-          <h3 style="margin:0">Ledger <span class="version-number">v${esc(APP_VERSION)}</span></h3>
+          <h3 style="margin:0">${esc(APP_NAME)} <span class="version-number">v${esc(APP_VERSION)}</span></h3>
           <span class="muted small">released ${esc(RELEASED)}</span>
         </div>
         <p class="muted small" style="margin:0.4rem 0 0">What changed in this version, and every one
@@ -650,7 +651,7 @@ ${local ? storageCardHtml(store) : githubCardHtml(cfg)}
     // unrelated file silently destroyed every problem, attempt and note.
     const found = inspectImport(imported);
     if (!found.ok) {
-      report(new AppError(`${file.name} doesn't look like a Ledger backup: ${found.errors.join(" ")} Nothing was changed.`,
+      report(new AppError(`${file.name} doesn't look like an ${APP_NAME} backup: ${found.errors.join(" ")} Nothing was changed.`,
         { code: IMPORT_INVALID }), "checking that file");
       return;
     }
@@ -659,7 +660,7 @@ ${local ? storageCardHtml(store) : githubCardHtml(cfg)}
     // against the word "everything".
     const incoming = `${found.problems} problem${found.problems === 1 ? "" : "s"} and `
       + `${found.attempts} attempt${found.attempts === 1 ? "" : "s"}`
-      + (found.appVersion ? `, last written by Ledger ${found.appVersion}` : "");
+      + (found.appVersion ? `, last written by ${APP_NAME} ${found.appVersion}` : "");
     if (!confirmLoss({
       action: `Replace your prep log with ${file.name}?`,
       lost: `${describeState(state)} — everything currently on this device`,

@@ -1,6 +1,7 @@
 // The only piece of the app that talks to GitHub or localStorage. Views call
 // store.mutate() to change data and store.onChange() to know when to re-render;
 // nothing else touches persistence directly.
+import { APP_NAME } from "./app-name.js";
 import { GitHubStore } from "./github-client.js";
 import { storageKey } from "./channel.js";
 import { buildSeedState, migrateState } from "./seed.js";
@@ -260,7 +261,7 @@ class Store {
     }
     const found = inspectImport(candidate);
     if (!found.ok) {
-      throw new AppError(`That file doesn't look like a Ledger backup: ${found.errors.join(" ")}`,
+      throw new AppError(`That file doesn't look like an ${APP_NAME} backup: ${found.errors.join(" ")}`,
         { code: IMPORT_INVALID });
     }
     this.state = migrateState(candidate);

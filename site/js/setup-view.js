@@ -9,6 +9,7 @@
 // and where it admits that owning a file in a repo means two copies can diverge.
 // The GitHub form is exported because Settings reuses it to switch later.
 
+import { APP_NAME } from "./app-name.js";
 import { compareStates } from "./logic.js";
 import { esc, fmtDate, toast, downloadState, confirmLoss } from "./ui.js";
 import { defaultDataPath, IS_DEV } from "./channel.js";
@@ -94,7 +95,7 @@ export function renderSetup(root, store, choice = null, onBack = null) {
 function renderGithubConnect(root, store, onBack) {
   root.innerHTML = `
     <div class="card setup-card" data-testid="setup-github">
-      <h2>Connect Ledger to GitHub</h2>
+      <h2>Connect ${APP_NAME} to GitHub</h2>
       <p class="muted">Your practice log lives as a JSON file in a private GitHub repo you own. Every save
       is a real commit — full history, free, no server, works from any device with this page open.</p>
       <ol class="setup-steps">

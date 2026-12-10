@@ -18,7 +18,7 @@
 // to CHANGELOG.md. A test fails if the changelog has no entry for the current
 // version, so a release cannot ship undocumented.
 
-export const APP_VERSION = "2.39.1";
+export const APP_VERSION = "2.39.4";
 
 /** ISO date of this version, shown next to it in Settings. */
-export const RELEASED = "2026-11-13";
+export const RELEASED = "2026-11-26";

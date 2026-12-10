@@ -16,6 +16,7 @@
 // in. The facade was load-bearing during the split and nothing but indirection
 // afterwards.
 
+import { APP_NAME } from "./app-name.js";
 import {
   todayISO, applyOutcome, activateProblem, dueProblems, planToday, allAttempts, patternStats,
   updateStreak, systemDesignUnlock, uid, MISTAKE_TAGS, activityByDate, patternTrend,
@@ -1303,7 +1304,7 @@ export function renderLeetCode(root, store, actions) {
       <p class="muted small">Last synced ${d.fetchedAt ? new Date(d.fetchedAt).toLocaleString() : "—"} · updates ~daily</p>
       <div class="stat-row">
         <div class="stat"><span class="stat-num">${d.solvedByDifficulty?.All ?? 0}</span><span class="stat-label">solved on LeetCode</span></div>
-        <div class="stat"><span class="stat-num">${loggedCount}</span><span class="stat-label">logged in Ledger</span></div>
+        <div class="stat"><span class="stat-num">${loggedCount}</span><span class="stat-label">logged in ${APP_NAME}</span></div>
         <div class="stat"><span class="stat-num">${d.streak ?? 0}</span><span class="stat-label">LC streak</span></div>
       </div>
       <div class="row gap" style="margin-top:0.5rem">
@@ -1363,7 +1364,7 @@ function todayCardHtml(state) {
   if (!weekConfigured(state)) {
     return `
       <div class="card setup-nudge">
-        <p class="muted small">Tell Ledger when your interview is and what your week looks like, and it
+        <p class="muted small">Tell ${APP_NAME} when your interview is and what your week looks like, and it
         plans each day around it — which problems, which days are for design, which days are off.
         <button type="button" class="link-button" data-tab="settings" data-jump="set-prep">Set it up</button></p>
       </div>`;

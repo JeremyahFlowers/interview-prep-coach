@@ -14,6 +14,7 @@
 // know, and a card that guessed would be wrong for half the people who see it.
 // The answer is a record kept in their own file; only the card reads it.
 
+import { APP_NAME } from "./app-name.js";
 import {
   DEFAULT_PREP, OUTCOMES, REFRESHER_INTENSITY, applyIntensity, intensityByKey, interviewPassed, outcomeFor,
 } from "./prep.js";
@@ -44,9 +45,9 @@ const ANSWER_TESTID = {
 const ASK = "How did it go?";
 
 /** Wording for each stored answer. Neither assumes more than the person said. */
-const NO_OFFER_TEXT = "Thanks for telling Ledger. Your log and your patterns are all still here, and nothing about them changes.";
+const NO_OFFER_TEXT = `Thanks for telling ${APP_NAME}. Your log and your patterns are all still here, and nothing about them changes.`;
 const offerText = (band) =>
-  `Congratulations. Ledger keeps your log. If you want to keep your skills warm without a countdown, a light day is ${band[0]} to ${band[1]} minutes.`;
+  `Congratulations. ${APP_NAME} keeps your log. If you want to keep your skills warm without a countdown, a light day is ${band[0]} to ${band[1]} minutes.`;
 
 const KEEP_LIGHT_LABEL = "Keep my days light";
 const CHANGE_LABEL = "Change my answer";
@@ -107,7 +108,7 @@ export function afterInterviewCardHtml(state, today) {
       <div class="card after-interview" data-testid="${TESTID.card}">
         <h2>Your interview date has passed</h2>
         <p class="muted">The date you saved, ${esc(passed.date)}, was ${esc(daysAgoText(passed.daysAgo))}.
-        Until you set another, Ledger plans your days as if there were no date: mixed practice at a
+        Until you set another, ${APP_NAME} plans your days as if there were no date: mixed practice at a
         steady pace, with no countdown.</p>${result ? answeredHtml(result) : askHtml()}${lightWeekNoteHtml(state, result)}
         <div class="row">
           <button type="button" class="btn btn-primary btn-sm" data-testid="${TESTID.newDate}">Set another date</button>

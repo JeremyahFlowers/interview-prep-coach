@@ -1,11 +1,12 @@
 # Interview Prep Coach
 
-A free, local-first interview-prep app: spaced repetition, pattern recognition, and a well-being model that treats burnout as a
-first-class failure. It runs entirely in your browser, with no account, no tracker and no prices.
+Plans the weeks to your interview date, schedules practice by pattern with spaced repetition, runs timed sessions and drills system design on a whiteboard.
 
-**Try it:** https://jeremyahflowers.github.io/interview-prep-coach/ (a made-up-data copy is at `/demo/`).
+For engineers with a fixed interview date and only a few hours a week.
 
-This repository holds only the built, static site (in `site/`), published with GitHub Pages. The app's source is developed
-elsewhere and is not part of this repository.
+Everything in the app is free and stays free.
 
-If it helps you, a star on this repository is the best way to say so.
+- [Open the app](https://jeremyahflowers.github.io/interview-prep-coach/)
+- [Try it with made-up data](https://jeremyahflowers.github.io/interview-prep-coach/demo/)
+- [Star the repo on GitHub](https://github.com/JeremyahFlowers/interview-prep-coach)
+- [Support this project](https://github.com/sponsors/JeremyahFlowers)

@@ -14,6 +14,7 @@
 // can escape is its own kind of disrespect, and the app is usable without any
 // of this.
 
+import { APP_NAME } from "./app-name.js";
 import { esc } from "./ui.js";
 import { storageKey } from "./channel.js";
 
@@ -47,14 +48,14 @@ export function resetWelcome() {
 const STEPS = [
   {
     title: "This is a log, not a leaderboard",
-    body: `Ledger records what you practised, how long it took you to see the approach, and what
+    body: `${APP_NAME} records what you practised, how long it took you to see the approach, and what
       you'd tell yourself next time. Everything else here is built out of those three things.
       Nothing is scored against anyone else, and nothing is public.`,
     aside: `Your log lives in your own GitHub repository. This app never sends it anywhere else.`,
   },
   {
     title: "Patterns, not problems",
-    body: `Interview problems are a long tail; the ideas behind them are not. Ledger sorts
+    body: `Interview problems are a long tail; the ideas behind them are not. ${APP_NAME} sorts
       everything into 23 patterns — sliding window, two pointers, topological sort — and tracks
       how you're doing at <em>recognising</em> each one, because that's the part that transfers.`,
     aside: `After every session it asks which pattern it was, before showing you. Retrieving it
@@ -69,7 +70,7 @@ const STEPS = [
   },
   {
     title: "Stopping is part of it",
-    body: `Set a daily budget and Ledger will plan to it, tell you when you've hit it, and stop
+    body: `Set a daily budget and ${APP_NAME} will plan to it, tell you when you've hit it, and stop
       asking for more. The plant in the corner grows as you work toward that budget and shrinks
       when you push past it — because the failure this app exists to prevent is burning out in
       three weeks.`,

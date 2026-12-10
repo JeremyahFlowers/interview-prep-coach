@@ -44,6 +44,7 @@ const SHELL = [
   "./js/channel.js",
   "./js/channel-badge.js",
   "./js/support-link.js",
+  "./js/app-name.js",
   "./js/board.js",
   "./js/session-log.js",
   "./js/session-sync.js",
@@ -105,6 +106,7 @@ const SHELL = [
   "./js/statement-source.js",
   "./js/welcome.js",
   "./js/pitch.js",
+  "./js/public-repo.js",
   "./js/state-health.js",
   "./js/stats.js",
 ];

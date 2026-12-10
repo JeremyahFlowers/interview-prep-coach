@@ -3,8 +3,11 @@
 // Where this fits: constants and a pure renderer, painted once at boot by app.js (a browser script no test can
 // import, so the logic lives here). Reads no storage and makes no network call; the app stays tracker-free.
 //
+// The footer is shown while SPONSORS_PAGE_LIVE is true: the owner reported the Sponsors page live on 2026-11-21
+// (TODO 203). Setting it to false hides and empties the footer again, the fallback if that page ever goes away.
+//
 // Constraint: the free route only. No prices, tiers or paid wording belong in this file, and this is the only place
-// the Sponsors URL may appear. The profile URL form is unverified, so changing it means changing `SUPPORT.url` alone.
+// the Sponsors URL may appear. The URL is the owner's report and is not checked by tests, so changing it means changing `SUPPORT.url` alone.
 
 import { esc } from "./ui.js";
 
@@ -16,6 +19,9 @@ export const SUPPORT = Object.freeze({
   footerId: "support-footer",
 });
 
+/** Whether the GitHub Sponsors page is live (owner-reported 2026-11-21, TODO 203); `false` hides the footer again. */
+const SPONSORS_PAGE_LIVE = true;
+
 /**
  * The link as one anchor. `noopener noreferrer` because the target is a third-party page opened in a new tab.
  *
@@ -26,12 +32,14 @@ function supportLinkHtml() {
 }
 
 /**
- * Fills the footer and unhides it; quietly does nothing on a page without the footer.
+ * Fills the footer and unhides it when the Sponsors page is live; otherwise empties and hides it.
+ * Quietly does nothing on a page without the footer.
  *
  * @param {{innerHTML: string, hidden: boolean}|null} root the `#support-footer` element, if the page has one.
+ * @param {{live?: boolean}} [options] `live` defaults to SPONSORS_PAGE_LIVE; tests pass it to see both states.
  */
-export function paintSupportLink(root) {
+export function paintSupportLink(root, { live = SPONSORS_PAGE_LIVE } = {}) {
   if (!root) return;
-  root.innerHTML = supportLinkHtml();
-  root.hidden = false;
+  root.innerHTML = live ? supportLinkHtml() : "";
+  root.hidden = !live;
 }

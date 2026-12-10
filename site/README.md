@@ -1,0 +1,12 @@
+# Interview Prep Coach
+
+Plans the weeks to your interview date, schedules practice by pattern with spaced repetition, runs timed sessions and drills system design on a whiteboard.
+
+For engineers with a fixed interview date and only a few hours a week.
+
+Everything in the app is free and stays free.
+
+- [Open the app](https://jeremyahflowers.github.io/interview-prep-coach/)
+- [Try it with made-up data](https://jeremyahflowers.github.io/interview-prep-coach/demo/)
+- [Star the repo on GitHub](https://github.com/JeremyahFlowers/interview-prep-coach)
+- [Support this project](https://github.com/sponsors/JeremyahFlowers)

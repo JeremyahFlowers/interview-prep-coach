@@ -1,6 +1,7 @@
 // The starting state, built fresh on first connect from a starter set of
 // well-known problems. Every problem starts due immediately (box 0) so
 // day one already has a real review queue instead of an empty app.
+import { APP_NAME } from "./app-name.js";
 import {
   todayISO, newDayTimer, DEFAULT_QUESTION_MINUTES, DEFAULT_PLAN_MINUTES, STATUS_ACTIVE, isRecord, exactDayOf, MAX_BOX_INTERVAL_DAYS,
 } from "./logic.js";
@@ -298,7 +299,7 @@ export function migrateState(state) {
   // is not an object is not a state to repair; failing loudly beats returning a
   // seed, which would quietly replace a person's log on the import path.
   if (!isRecord(state)) {
-    throw new AppError("This file is not a saved Ledger state.", { code: "bad_state" });
+    throw new AppError(`This file is not a saved ${APP_NAME} state.`, { code: "bad_state" });
   }
   repairSavedShapes(state);
   // Backfilled rather than only defaulted at read time, so the Settings table

@@ -1,3 +1,4 @@
+import { APP_NAME } from "./app-name.js";
 import { store, STORAGE_MODE } from "./store.js";
 import * as views from "./views.js";
 import { renderSetup, renderConflict, renderUnreadableLocal } from "./setup-view.js";
@@ -170,7 +171,7 @@ function currentViewName() {
   if (activeTab === "pairMock") return "Two-mediums mock";
   const owner = PAGE_TO_SECTION[activeTab];
   const page = owner && SECTIONS[owner].pages.find((p) => p.id === activeTab);
-  return page ? `${SECTIONS[owner].label}, ${page.label}` : "Ledger";
+  return page ? `${SECTIONS[owner].label}, ${page.label}` : APP_NAME;
 }
 
 let lastAnnounced = null;

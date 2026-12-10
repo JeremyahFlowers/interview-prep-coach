@@ -10,6 +10,7 @@
 // plant, planning, stats, the day clock, mock phases and quiz weighting
 // alongside all of this. It was becoming what views.js had been.
 
+import { APP_NAME } from "./app-name.js";
 import { allAttempts } from "./logic.js";
 
 // ---------- Sync payload size ----------
@@ -116,7 +117,7 @@ const REQUIRED_ARRAYS = ["problems", "patterns"];
 export function inspectImport(candidate) {
   const errors = [];
   if (!candidate || typeof candidate !== "object" || Array.isArray(candidate)) {
-    return { ok: false, errors: ["It isn't a Ledger log at all."], problems: 0, attempts: 0 };
+    return { ok: false, errors: [`It isn't an ${APP_NAME} log at all.`], problems: 0, attempts: 0 };
   }
 
   for (const key of REQUIRED_ARRAYS) {
