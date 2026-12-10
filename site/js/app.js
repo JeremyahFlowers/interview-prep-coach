@@ -524,6 +524,8 @@ function renderAll() {
       onGithub: () => { showGithubForm = true; renderAll(); },
       // Before the store renders Home, or the welcome would stand between the form and the plan.
       onAccepted: markWelcomeSeen,
+      // Read only here: a visitor who already has a plan never reaches this branch, so a guide link cannot change it.
+      planSearch: location.search,
     });
     return;
   }

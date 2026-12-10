@@ -10,6 +10,7 @@
 import { esc } from "./ui.js";
 import { pitchHtml } from "./pitch.js";
 import { todayISO } from "./logic.js";
+import { prefillDate } from "./guide-link.js";
 import { LEVELS } from "./prep.js";
 import { validateIntake, intakeToPlan, applyIntake, MIN_HOURS_PER_WEEK, MAX_HOURS_PER_WEEK, FIRST_RUN_MESSAGE } from "./intake.js";
 
@@ -81,10 +82,12 @@ function formHtml({ values, error, today }) {
  *   it to mark the welcome seen first, because `store.init()` renders Home and would otherwise show the welcome.
  * @param {string} [options.today] ISO day, injectable so tests need no clock. When omitted, each submit reads the clock
  *   itself: a form left open past midnight must not judge the interview date against the day it was drawn.
+ * @param {string} [options.planSearch] the page's query string; a valid `weeks` count from a guide page pre-fills the
+ *   interview date. Nothing is stored until the person submits.
  */
 export function renderFirstRun(root, store, options) {
   // Destructured in the body: the reference check reads a parameter list with a default call in it as no parameters.
-  const { onGithub, onAccepted = () => {}, today: fixedToday } = options;
+  const { onGithub, onAccepted = () => {}, today: fixedToday, planSearch = "" } = options;
   const drawnOn = fixedToday ?? todayISO();
   /** Re-draws the form with what the person typed, so a refusal never costs them their entries. */
   const showRefusal = (raw, error) => show(
@@ -116,5 +119,5 @@ export function renderFirstRun(root, store, options) {
     });
     root.querySelector(`[data-testid="${TESTID.github}"]`).addEventListener("click", onGithub);
   };
-  show({ date: "", level: DEFAULT_LEVEL, hours: DEFAULT_HOURS }, null);
+  show({ date: prefillDate(planSearch, drawnOn), level: DEFAULT_LEVEL, hours: DEFAULT_HOURS }, null);
 }

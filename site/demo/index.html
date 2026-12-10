@@ -45,8 +45,10 @@
        unhidden by app.js (js/support-link.js); stays hidden if that script never runs. -->
   <footer id="support-footer" class="support-footer" hidden></footer>
   <!-- Plain markup outside #support-footer: that footer stays hidden until JS runs and support-link.js replaces its
-       contents. This link must show without JS. whats-new.html is written by the build from CHANGELOG.md. -->
-  <p class="support-footer"><a href="whats-new.html" data-testid="whats-new-link">What's new</a></p>
+       contents. These links must show without JS. whats-new.html is written by the build from CHANGELOG.md;
+       study-plans.html and the study-plan-N-weeks.html pages it lists are written by the build too. -->
+  <p class="support-footer"><a href="whats-new.html" data-testid="whats-new-link">What's new</a> ·
+    <a href="study-plans.html" data-testid="study-plans-link">Study plans</a></p>
   <!-- The plant, standing by on every page except Home so the "am I overdoing
        it" signal is visible while working rather than a page away. Inert by
        design: aria-hidden because the dashboard already states all of this in
