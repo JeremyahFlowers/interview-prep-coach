@@ -10,3 +10,10 @@ Everything in the app is free and stays free.
 - [Try it with made-up data](https://jeremyahflowers.github.io/interview-prep-coach/demo/)
 - [Star the repo on GitHub](https://github.com/JeremyahFlowers/interview-prep-coach)
 - [Support this project](https://github.com/sponsors/JeremyahFlowers)
+
+## Free interview study guides
+
+- [4-week coding interview study plan](https://jeremyahflowers.github.io/interview-prep-coach/study-plan-4-weeks.html)
+- [8-week coding interview study plan](https://jeremyahflowers.github.io/interview-prep-coach/study-plan-8-weeks.html)
+- [12-week coding interview study plan](https://jeremyahflowers.github.io/interview-prep-coach/study-plan-12-weeks.html)
+- [Coding interview study plans](https://jeremyahflowers.github.io/interview-prep-coach/study-plans.html)

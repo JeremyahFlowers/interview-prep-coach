@@ -47,10 +47,13 @@
        unhidden by app.js (js/support-link.js); stays hidden if that script never runs. -->
   <footer id="support-footer" class="support-footer" hidden></footer>
   <!-- Plain markup outside #support-footer: that footer stays hidden until JS runs and support-link.js replaces its
-       contents. These links must show without JS. whats-new.html is written by the build from CHANGELOG.md;
-       study-plans.html and the study-plan-N-weeks.html pages it lists are written by the build too. -->
-  <p class="support-footer"><a href="whats-new.html" data-testid="whats-new-link">What's new</a> ·
-    <a href="study-plans.html" data-testid="study-plans-link">Study plans</a></p>
+       contents. These links must show without JS. whats-new.html is written by the build from CHANGELOG.md; the build
+       fills the marker below with one link to every guide page it writes, so no guide file is named here. -->
+  <p class="support-footer"><a href="whats-new.html" data-testid="whats-new-link">What's new</a> · Free study guides:
+    <a href="study-plan-4-weeks.html" data-testid="home-guide-study-plan-4-weeks">4-week coding interview study plan</a> ·
+    <a href="study-plan-8-weeks.html" data-testid="home-guide-study-plan-8-weeks">8-week coding interview study plan</a> ·
+    <a href="study-plan-12-weeks.html" data-testid="home-guide-study-plan-12-weeks">12-week coding interview study plan</a> ·
+    <a href="study-plans.html" data-testid="home-guide-study-plans">Coding interview study plans</a></p>
   <!-- The plant, standing by on every page except Home so the "am I overdoing
        it" signal is visible while working rather than a page away. Inert by
        design: aria-hidden because the dashboard already states all of this in
