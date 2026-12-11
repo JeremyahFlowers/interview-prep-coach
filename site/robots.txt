@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jeremyahflowers.github.io/interview-prep-coach/sitemap.xml
