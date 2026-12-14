@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sliding Window pattern for coding interviews · Interview Prep Coach</title>
+  <meta name="description" content="Sliding Window: Variable- or fixed-size window scanned across a string or array. How to recognize it, its invariant, common pitfalls and a worked example." />
+  <link rel="canonical" href="https://jeremyahflowers.github.io/interview-prep-coach/sliding-window-pattern.html" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page-read" data-testid="pattern-guide-page" data-pattern="sliding-window">
+    <h1>Sliding Window pattern for coding interviews</h1>
+    <p><a href="./" data-testid="pattern-guide-back">Back to Interview Prep Coach</a></p>
+    <p><a href="./?pattern=sliding-window" data-testid="pattern-guide-practice">Practise Sliding Window in Interview Prep Coach</a></p>
+    <p class="muted">Opens this pattern&#39;s page if you already have a study plan. New here? Answer three short questions first, then pick Sliding Window under Topics.</p>
+    <section class="card" data-testid="pattern-guide-what">
+      <p>A picture frame you slide across a row of numbers, only ever looking at what&#39;s inside it.</p>
+      <p>Maintain a window [left, right] over an array or string. Expand right to explore, contract left to restore a violated constraint, and track a running aggregate incrementally instead of recomputing it per window.</p>
+    </section>
+    <section class="card" data-testid="pattern-guide-recognize">
+      <h2>How to recognize it</h2>
+      <ul data-testid="pattern-guide-recognize-list">
+        <li>substring / subarray</li>
+        <li>contiguous</li>
+        <li>at most K / exactly K distinct</li>
+        <li>longest or shortest satisfying a condition</li>
+      </ul>
+    </section>
+    <section class="card" data-testid="pattern-guide-invariant">
+      <h2>The invariant</h2>
+      <p>The window always satisfies — or is actively being brought back to satisfy — the constraint, and the aggregate exactly reflects the window&#39;s current contents.</p>
+    </section>
+    <section class="card" data-testid="pattern-guide-pitfalls">
+      <h2>Common pitfalls</h2>
+      <ul data-testid="pattern-guide-pitfalls-list">
+        <li>Using <code>if</code> to shrink when the window is variable-size and needs a <code>while</code>.</li>
+        <li>Updating the aggregate on expand but forgetting to undo it on contract.</li>
+        <li>Off-by-one on window length: it&#39;s right - left + 1, not right - left.</li>
+      </ul>
+    </section>
+    <section class="card" data-testid="pattern-guide-example">
+      <h2>Worked example: Longest Substring Without Repeating Characters</h2>
+      <p>Input: a, b, c, a, b, c, b, b</p>
+      <ol>
+        <li>Expand R while every character is new. Window &quot;abc&quot;, length 3 — current best.</li>
+        <li>R=3 is &#39;a&#39; — already in the window. Shrink from the left, past the earlier &#39;a&#39;.</li>
+        <li>L jumps to 1. Window &quot;bca&quot;, length 3 — tied for best, not beaten yet.</li>
+        <li>Every later repeat forces another jump the same way. Final answer: length 3 (&quot;abc&quot;).</li>
+      </ol>
+    </section>
+  </main>
+</body>
+</html>

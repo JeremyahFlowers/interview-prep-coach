@@ -1,7 +1,8 @@
-// The link from a study-plan guide page into the planner, and the pre-fill it causes on the first-run screen.
+// The links from guide pages into the app: a study-plan guide into the planner (and the pre-fill that causes on the
+// first-run screen), and a pattern guide into that pattern's Topics page.
 //
-// Where this fits: pure helpers used by first-run-view.js (reads the URL's week count) and by the static guide
-// generator (writes the link). Only app.js touches `location`; this file takes strings.
+// Where this fits: pure helpers used by first-run-view.js (reads the URL's week count), app.js (reads the pattern id)
+// and the static guide generators (write the links). Only app.js touches `location`; this file takes strings.
 //
 // Constraint: the URL is hostile input. Nothing here throws; anything that is not a plain week count in range gives
 // no pre-fill, so the first-run screen looks exactly as it did before.
@@ -35,4 +36,26 @@ export function prefillDate(search, today) {
   const weeks = Number(raw);
   if (weeks < MIN_PLAN_WEEKS || weeks > MAX_PLAN_WEEKS) return "";
   return addDaysISO(today, weeks * DAYS_PER_WEEK);
+}
+
+/** Query parameter that carries the pattern id a guide's practice link opens. */
+const PATTERN_PARAM = "pattern";
+/** Pattern ids are lowercase words joined by hyphens; anything else in a URL is ignored, never looked up. */
+const PLAIN_PATTERN_ID = /^[a-z0-9-]+$/;
+
+/** "./?pattern=<id>": relative, so it works under any sub-path. */
+export function practiceHref(patternId) {
+  return `./?${PATTERN_PARAM}=${patternId}`;
+}
+
+/**
+ * The pattern id a URL asks to open, or "" for anything that is not a plain id in `patternIds`. Never throws.
+ *
+ * @param {string | null | undefined} search the page's `location.search`.
+ * @param {readonly string[]} patternIds ids the visitor's app actually has.
+ */
+export function linkedPatternId(search, patternIds) {
+  if (typeof search !== "string" || !Array.isArray(patternIds)) return "";
+  const raw = new URLSearchParams(search).get(PATTERN_PARAM);
+  return raw !== null && PLAIN_PATTERN_ID.test(raw) && patternIds.includes(raw) ? raw : "";
 }

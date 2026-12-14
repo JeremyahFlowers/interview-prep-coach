@@ -3,6 +3,7 @@ import { store, STORAGE_MODE } from "./store.js";
 import * as views from "./views.js";
 import { renderSetup, renderConflict, renderUnreadableLocal } from "./setup-view.js";
 import { renderFirstRun } from "./first-run-view.js";
+import { linkedPatternId } from "./guide-link.js";
 import { statusChip } from "./status-chip.js";
 import { renderQuiz, renderWarmup } from "./drill-view.js";
 import { renderSettings } from "./settings-view.js";
@@ -515,6 +516,8 @@ function renderAll() {
   applyPageWidth();
 
   if (store.status === "unconfigured") {
+    // A first-run visit uses the link up, so finishing set-up in this page load still lands on Home.
+    patternLinkRead = true;
     if (showGithubForm) {
       // Back from the GitHub form returns to the first-run screen, not to a storage choice.
       renderSetup(root, store, "github", () => { showGithubForm = false; renderAll(); });
@@ -569,6 +572,7 @@ function renderAll() {
   }
   document.querySelector(".topbar-search").hidden = false;
 
+  openLinkedPattern();
   resumeInterruptedSession();
   renderView();
   // Navigation buttons are markup any view can emit, so they're bound here
@@ -608,6 +612,22 @@ let welcomeStep = 0;
 /** Whether the first screen is showing the GitHub form instead of the first-run questions. */
 let showGithubForm = false;
 let resumeChecked = false;
+// A guide's "practise this" link is read once per page load: a later render must not pull the visitor back to it.
+let patternLinkRead = false;
+/**
+ * Opens the pattern named by `?pattern=` on the Topics page, for a visitor who already has a plan.
+ * Sets `activeTab` directly, not through actions.switchTab, so nothing is stored and a reload without the
+ * parameter returns to the visitor's own last tab.
+ */
+function openLinkedPattern() {
+  // No state yet means the store is still loading; the next render that has state gets to read it.
+  if (patternLinkRead || !store.state) return;
+  patternLinkRead = true;
+  const id = linkedPatternId(location.search, store.state.patterns.map((p) => p.id));
+  if (!id) return;
+  showTopic(id);
+  activeTab = "topicDetail";
+}
 function resumeInterruptedSession() {
   if (resumeChecked || !store.state) return;
   resumeChecked = true;

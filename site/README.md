@@ -17,3 +17,5 @@ Everything in the app is free and stays free.
 - [8-week coding interview study plan](https://jeremyahflowers.github.io/interview-prep-coach/study-plan-8-weeks.html)
 - [12-week coding interview study plan](https://jeremyahflowers.github.io/interview-prep-coach/study-plan-12-weeks.html)
 - [Coding interview study plans](https://jeremyahflowers.github.io/interview-prep-coach/study-plans.html)
+- [Two Pointers pattern for coding interviews](https://jeremyahflowers.github.io/interview-prep-coach/two-pointers-pattern.html)
+- [Sliding Window pattern for coding interviews](https://jeremyahflowers.github.io/interview-prep-coach/sliding-window-pattern.html)

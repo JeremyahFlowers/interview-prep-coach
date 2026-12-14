@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Two Pointers pattern for coding interviews · Interview Prep Coach</title>
+  <meta name="description" content="Two Pointers: Converging or fixed-offset pointers over a sorted or linear structure. How to recognize it, its invariant, common pitfalls and a worked example." />
+  <link rel="canonical" href="https://jeremyahflowers.github.io/interview-prep-coach/two-pointers-pattern.html" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page-read" data-testid="pattern-guide-page" data-pattern="two-pointers">
+    <h1>Two Pointers pattern for coding interviews</h1>
+    <p><a href="./" data-testid="pattern-guide-back">Back to Interview Prep Coach</a></p>
+    <p><a href="./?pattern=two-pointers" data-testid="pattern-guide-practice">Practise Two Pointers in Interview Prep Coach</a></p>
+    <p class="muted">Opens this pattern&#39;s page if you already have a study plan. New here? Answer three short questions first, then pick Two Pointers under Topics.</p>
+    <section class="card" data-testid="pattern-guide-what">
+      <p>Two fingers on the page, moving toward each other until they meet in the middle.</p>
+      <p>Two indices move through a linear structure — usually sorted — converging toward each other or advancing at different rates, replacing what would otherwise be a nested loop.</p>
+    </section>
+    <section class="card" data-testid="pattern-guide-recognize">
+      <h2>How to recognize it</h2>
+      <ul data-testid="pattern-guide-recognize-list">
+        <li>sorted array</li>
+        <li>pair or triplet sums to a target</li>
+        <li>palindrome check</li>
+        <li>merge two sorted structures</li>
+      </ul>
+    </section>
+    <section class="card" data-testid="pattern-guide-invariant">
+      <h2>The invariant</h2>
+      <p>Everything the pointers have already passed satisfies a property you can rely on without re-checking it.</p>
+    </section>
+    <section class="card" data-testid="pattern-guide-pitfalls">
+      <h2>Common pitfalls</h2>
+      <ul data-testid="pattern-guide-pitfalls-list">
+        <li>Forgetting to skip duplicates when the problem wants unique results (classic 3Sum bug).</li>
+        <li>Advancing both pointers when the comparison says only one should move.</li>
+        <li>Off-by-one on the stopping condition — l &lt; r vs l &lt;= r changes whether the middle element is revisited.</li>
+      </ul>
+    </section>
+    <section class="card" data-testid="pattern-guide-example">
+      <h2>Worked example: Container With Most Water — converging from both ends</h2>
+      <p>Input: 1, 8, 6, 2, 5, 4, 8, 3, 7</p>
+      <ol>
+        <li>L=0 (h=1), R=8 (h=7). area = min(1,7) × 8 = 8. The shorter side is always the limiter — move it inward.</li>
+        <li>L=1 (h=8), R=8 (h=7). area = min(8,7) × 7 = 49 — new best. Right is now the shorter side.</li>
+        <li>L=1 (h=8), R=7 (h=3). area = 3 × 6 = 18. Worse than 49 — keep moving the shorter side.</li>
+        <li>L=1 (h=8), R=6 (h=8). area = 8 × 5 = 40. Closer, but still short of 49.</li>
+        <li>Pointers keep converging — nothing beats 49 again before they meet. Answer: 49.</li>
+      </ol>
+    </section>
+  </main>
+</body>
+</html>
