@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Binary search pattern for coding interviews · Interview Prep Coach</title>
+  <meta name="description" content="Binary search for coding interviews: when to reach for it, the invariant to keep, common mistakes, and step-by-step worked examples." />
+  <link rel="canonical" href="https://jeremyahflowers.github.io/interview-prep-coach/binary-search-pattern.html" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page-read" data-testid="pattern-guide-page" data-pattern="binary-search">
+    <h1>Binary search pattern for coding interviews</h1>
+    <p><a href="./" data-testid="pattern-guide-back">Back to Interview Prep Coach</a></p>
+    <p>Guess the middle, and let &#39;too high&#39; or &#39;too low&#39; throw away half the remaining guesses every time.</p>
+    <p>Halve the search space using a monotonic predicate — &#39;is this value good enough&#39; — even when the input doesn&#39;t look sorted at first glance.</p>
+    <p><a href="./" data-testid="pattern-guide-practice">Practise binary search in Interview Prep Coach</a></p>
+    <section class="card" data-testid="pattern-guide-checklist">
+      <h2>Checklist</h2>
+      <h3>When to reach for it</h3>
+      <ul>
+        <li>sorted</li>
+        <li>minimize the maximum / maximize the minimum</li>
+        <li>a boundary between a false region and a true region</li>
+        <li>answer needs to be O(log n)</li>
+      </ul>
+      <h3>The invariant</h3>
+      <p>lo and hi always bracket a range that contains the answer, and the predicate flips exactly once inside it.</p>
+      <h3>Common mistakes</h3>
+      <ul>
+        <li>Infinite loops when mid doesn&#39;t actually shrink the range on every iteration.</li>
+        <li>Mixing up lo &lt;= hi (searching for an exact index) with lo &lt; hi (searching for a boundary).</li>
+        <li>mid = (lo + hi) / 2 overflowing — use lo + (hi - lo) / 2 in fixed-width integer languages.</li>
+      </ul>
+    </section>
+    <section class="card" data-testid="pattern-guide-example">
+      <h2>Worked examples</h2>
+      <div data-testid="pattern-guide-walkthrough">
+        <h3>Classic search — halving the space each step</h3>
+        <p>Input: 1, 3, 5, 7, 9, 11, 13</p>
+        <div class="table-wrap"><table class="table">
+          <thead><tr><th>Step</th><th>lo</th><th>mid</th><th>hi</th><th>What happens</th></tr></thead>
+          <tbody>
+            <tr data-testid="pattern-guide-step"><td>1</td><td>0</td><td>3</td><td>6</td><td>lo=0, hi=6, mid=3 → value 7. Target 9 is bigger, so it can&#39;t be on the left — discard that half.</td></tr>
+            <tr data-testid="pattern-guide-step"><td>2</td><td>4</td><td>5</td><td>6</td><td>lo=4, hi=6, mid=5 → value 11. Target 9 is smaller — discard the right half.</td></tr>
+            <tr data-testid="pattern-guide-step"><td>3</td><td>4</td><td>4</td><td>4</td><td>lo=hi=mid=4 → value 9. Found — 7 elements searched in 2 comparisons.</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div data-testid="pattern-guide-walkthrough">
+        <h3>Binary search on the answer — find the first value that works</h3>
+        <p>Input: ✗, ✗, ✗, ✗, ✓, ✓, ✓, ✓</p>
+        <div class="table-wrap"><table class="table">
+          <thead><tr><th>Step</th><th>lo</th><th>mid</th><th>hi</th><th>What happens</th></tr></thead>
+          <tbody>
+            <tr data-testid="pattern-guide-step"><td>1</td><td>0</td><td>—</td><td>7</td><td>Each box is a candidate answer, marked with whether it&#39;s good enough. The marks are never all computed — you test one at a time.</td></tr>
+            <tr data-testid="pattern-guide-step"><td>2</td><td>0</td><td>3</td><td>7</td><td>Test the middle: index 3 fails. Everything left of it fails too, since the test only flips once. Discard that half.</td></tr>
+            <tr data-testid="pattern-guide-step"><td>3</td><td>4</td><td>5</td><td>7</td><td>Test 5: it works. So the first working answer is 5 or earlier — keep 5 as a candidate and search left.</td></tr>
+            <tr data-testid="pattern-guide-step"><td>4</td><td>4</td><td>4</td><td>5</td><td>Test 4: works. Search left again.</td></tr>
+            <tr data-testid="pattern-guide-step"><td>5</td><td>4</td><td>—</td><td>4</td><td>Range is one wide. Answer: 4 — the first value that works. Four tests instead of eight, and the array was never sorted by value at all.</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
