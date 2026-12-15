@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Two Pointers pattern for coding interviews · Interview Prep Coach</title>
-  <meta name="description" content="Two Pointers: Converging or fixed-offset pointers over a sorted or linear structure. How to recognize it, its invariant, common pitfalls and a worked example." />
+  <meta name="description" content="Two Pointers: Converging or fixed-offset pointers over a sorted or linear structure. How to recognize it, its invariant, common pitfalls and worked examples." />
   <link rel="canonical" href="https://jeremyahflowers.github.io/interview-prep-coach/two-pointers-pattern.html" />
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -50,6 +50,13 @@
         <li>L=1 (h=8), R=7 (h=3). area = 3 × 6 = 18. Worse than 49 — keep moving the shorter side.</li>
         <li>L=1 (h=8), R=6 (h=8). area = 8 × 5 = 40. Closer, but still short of 49.</li>
         <li>Pointers keep converging — nothing beats 49 again before they meet. Answer: 49.</li>
+      </ol>
+      <h2>Worked example: 3Sum — fix one index, two-pointer the rest</h2>
+      <p>Input: -4, -1, -1, 0, 1, 2</p>
+      <ol>
+        <li>Fix i=1 (value −1). Need L+R = 1 to balance it. L=2 (−1), R=5 (2): sum=1 — match! Triplet (−1,−1,2).</li>
+        <li>Move both pointers inward. L=3 (0), R=4 (1): sum=1 — another match! Triplet (−1,0,1).</li>
+        <li>L and R have crossed — done with i=1. Move on to the next fixed index.</li>
       </ol>
     </section>
     <p><a href="sliding-window-pattern.html" data-testid="guide-next">Next guide: Sliding Window pattern for coding interviews</a></p>

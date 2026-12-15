@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Sliding Window pattern for coding interviews · Interview Prep Coach</title>
-  <meta name="description" content="Sliding Window: Variable- or fixed-size window scanned across a string or array. How to recognize it, its invariant, common pitfalls and a worked example." />
+  <meta name="description" content="Sliding Window: Variable- or fixed-size window scanned across a string or array. How to recognize it, its invariant, common pitfalls and worked examples." />
   <link rel="canonical" href="https://jeremyahflowers.github.io/interview-prep-coach/sliding-window-pattern.html" />
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -50,8 +50,15 @@
         <li>L jumps to 1. Window &quot;bca&quot;, length 3 — tied for best, not beaten yet.</li>
         <li>Every later repeat forces another jump the same way. Final answer: length 3 (&quot;abc&quot;).</li>
       </ol>
+      <h2>Worked example: Minimum Window Substring — grow to valid, then shrink</h2>
+      <p>Input: a, a, b, c</p>
+      <ol>
+        <li>Expand R until every required character (a, b, c) is in the window. Window &quot;aabc&quot; — formed.</li>
+        <li>Still formed after dropping the extra leading &#39;a&#39; — shrink again, and record this as the new best: length 3.</li>
+        <li>Dropping the required &#39;a&#39; breaks it — stop shrinking. R is already at the end. Minimum window: &quot;abc&quot;, length 3.</li>
+      </ol>
     </section>
-    <p><a href="binary-search-pattern.html" data-testid="guide-next">Next guide: Binary search pattern for coding interviews</a></p>
+    <p><a href="graphs-bfs-dfs-pattern.html" data-testid="guide-next">Next guide: Graph Traversal pattern for coding interviews</a></p>
   </main>
 </body>
 </html>

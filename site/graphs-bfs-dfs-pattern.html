@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Graph Traversal pattern for coding interviews · Interview Prep Coach</title>
+  <meta name="description" content="Graph Traversal: General BFS/DFS over graphs — islands, connected components, shortest unweighted path. How to recognize it, its invariant, common pitfalls and worked examples." />
+  <link rel="canonical" href="https://jeremyahflowers.github.io/interview-prep-coach/graphs-bfs-dfs-pattern.html" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page-read" data-testid="pattern-guide-page" data-pattern="graphs-bfs-dfs">
+    <h1>Graph Traversal pattern for coding interviews</h1>
+    <p><a href="./" data-testid="pattern-guide-back">Back to Interview Prep Coach</a></p>
+    <p><a href="./?pattern=graphs-bfs-dfs" data-testid="pattern-guide-practice">Practise Graph Traversal in Interview Prep Coach</a></p>
+    <p class="muted">Opens this pattern&#39;s page if you already have a study plan. New here? Answer three short questions first, then pick Graph Traversal under Topics.</p>
+    <section class="card" data-testid="pattern-guide-what">
+      <p>Explore a maze — either go as deep as you can before backing up, or check every neighbor before going further.</p>
+      <p>Explore a graph node by node, marking each visited exactly once — DFS dives depth-first via recursion or an explicit stack, BFS spreads outward level by level via a queue. The same idea as tree traversal, generalized to structures that can have cycles and multiple paths to a node.</p>
+    </section>
+    <div data-testid="pattern-guide-checklist">
+    <section class="card" data-testid="pattern-guide-recognize">
+      <h2>How to recognize it</h2>
+      <ul data-testid="pattern-guide-recognize-list">
+        <li>number of islands / connected components</li>
+        <li>clone a graph</li>
+        <li>shortest path in an unweighted graph</li>
+        <li>does a path exist between A and B</li>
+        <li>flood fill</li>
+      </ul>
+    </section>
+    <section class="card" data-testid="pattern-guide-invariant">
+      <h2>The invariant</h2>
+      <p>A node is only ever processed once — the visited set is what turns a graph (which can have cycles) into something as safe to walk as a tree.</p>
+    </section>
+    <section class="card" data-testid="pattern-guide-pitfalls">
+      <h2>Common pitfalls</h2>
+      <ul data-testid="pattern-guide-pitfalls-list">
+        <li>Forgetting the visited set entirely — infinite loop on any cycle.</li>
+        <li>Marking a node visited when it&#39;s dequeued instead of when it&#39;s enqueued in BFS — lets it enter the queue multiple times before being processed.</li>
+        <li>Using DFS to find a shortest path — DFS finds some path, not the shortest one; that needs BFS (unweighted) or Dijkstra (weighted).</li>
+      </ul>
+    </section>
+    </div>
+    <section class="card" data-testid="pattern-guide-example">
+      <h2>Worked example: Number of Islands — flood fill each connected blob</h2>
+      <ol>
+        <li>Scan for an unvisited &#39;1&#39;. Found one at (0,0) — start a DFS flood-fill. Islands so far: 1.</li>
+        <li>Flood fill spreads to every connected land cell: (0,1) and (1,0). All marked visited — this whole blob is one island.</li>
+        <li>Continue scanning — next unvisited &#39;1&#39; is at (2,2). New flood-fill, islands so far: 2. It spreads to (2,3).</li>
+        <li>No unvisited land left. Total islands: 2 — the number of separate flood-fills it took, not the number of land cells.</li>
+      </ol>
+      <h2>Worked example: BFS explores in rings — which is why it finds shortest paths</h2>
+      <ol>
+        <li>Start at A. Distance 0. The queue holds everything at the current distance and nothing further.</li>
+        <li>Take everything one edge away before anything two edges away: B and C, both distance 1.</li>
+        <li>D is reachable from both, but it&#39;s first reached at distance 2 — and that first arrival is the shortest, so it&#39;s never revisited.</li>
+        <li>E at distance 3. Because the rings are finished in order, the first time you see a node is always by a shortest route — no weights, no priority queue, no relaxation.</li>
+      </ol>
+    </section>
+    <p><a href="binary-search-pattern.html" data-testid="guide-next">Next guide: Binary search pattern for coding interviews</a></p>
+  </main>
+</body>
+</html>

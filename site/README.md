@@ -19,4 +19,5 @@ Everything in the app is free and stays free.
 - [Coding interview study plans](https://jeremyahflowers.github.io/interview-prep-coach/study-plans.html)
 - [Two Pointers pattern for coding interviews](https://jeremyahflowers.github.io/interview-prep-coach/two-pointers-pattern.html)
 - [Sliding Window pattern for coding interviews](https://jeremyahflowers.github.io/interview-prep-coach/sliding-window-pattern.html)
+- [Graph Traversal pattern for coding interviews](https://jeremyahflowers.github.io/interview-prep-coach/graphs-bfs-dfs-pattern.html)
 - [Binary search pattern for coding interviews](https://jeremyahflowers.github.io/interview-prep-coach/binary-search-pattern.html)

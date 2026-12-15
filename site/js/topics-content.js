@@ -217,8 +217,8 @@ export const TOPICS = {
     invariant: "A node is only ever processed once — the visited set is what turns a graph (which can have cycles) into something as safe to walk as a tree.",
     pitfalls: [
       "Forgetting the visited set entirely — infinite loop on any cycle.",
-      "Marking a node visited when it's DEQUEUED instead of when it's ENQUEUED in BFS — lets it enter the queue multiple times before being processed.",
-      "Using DFS to find a shortest path — DFS finds *a* path, not the shortest one; that needs BFS (unweighted) or Dijkstra (weighted).",
+      "Marking a node visited when it's dequeued instead of when it's enqueued in BFS — lets it enter the queue multiple times before being processed.",
+      "Using DFS to find a shortest path — DFS finds some path, not the shortest one; that needs BFS (unweighted) or Dijkstra (weighted).",
     ],
   },
   backtracking: {
