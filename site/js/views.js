@@ -40,6 +40,7 @@ import { patternProgressHtml } from "./progress-view.js";
 import { renderCatalogLadder } from "./topic-practice.js";
 
 import { TOPICS } from "./topics-content.js";
+import { guidePageFor } from "./topic-guide.js";
 import { loadCodeMirror, CODE_MODES } from "./codemirror-loader.js";
 import { createWhiteboard } from "./whiteboard.js";
 
@@ -1031,6 +1032,13 @@ function topicRecordHtml(state, patternId) {
     </p>`;
 }
 
+/** The "Read the guide" link for a pattern that has a built guide page, or "" when it has none. */
+function topicGuideLinkHtml(pat) {
+  const href = guidePageFor(pat.id);
+  if (!href) return "";
+  return `<p><a class="btn btn-ghost btn-sm" href="${esc(href)}" data-testid="topic-guide-link">Read the ${esc(pat.name)} guide</a></p>`;
+}
+
 export function renderTopicDetail(root, store, actions) {
   topicDiagramPlayers.forEach((p) => p.destroy());
   topicDiagramPlayers = [];
@@ -1057,6 +1065,7 @@ export function renderTopicDetail(root, store, actions) {
       </div>
       ${topicRecordHtml(state, pat.id)}
       ${topicFocusHtml(state, pat.id)}
+      ${topicGuideLinkHtml(pat)}
     </div>
     ${t ? `
     <div class="card">

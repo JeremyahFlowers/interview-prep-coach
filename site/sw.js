@@ -87,6 +87,7 @@ const SHELL = [
   "./js/long-session-view.js",
   "./js/topic-practice.js",
   "./js/topics-content.js",
+  "./js/topic-guide.js",
   "./js/whiteboard.js",
   "./js/codemirror-loader.js",
   "./js/featurize.js",
