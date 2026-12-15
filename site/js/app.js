@@ -3,6 +3,7 @@ import { store, STORAGE_MODE } from "./store.js";
 import * as views from "./views.js";
 import { renderSetup, renderConflict, renderUnreadableLocal } from "./setup-view.js";
 import { renderFirstRun } from "./first-run-view.js";
+import { PATTERNS } from "./seed.js";
 import { linkedPatternId } from "./guide-link.js";
 import { statusChip } from "./status-chip.js";
 import { renderQuiz, renderWarmup } from "./drill-view.js";
@@ -516,19 +517,21 @@ function renderAll() {
   applyPageWidth();
 
   if (store.status === "unconfigured") {
-    // A first-run visit uses the link up, so finishing set-up in this page load still lands on Home.
-    patternLinkRead = true;
     if (showGithubForm) {
       // Back from the GitHub form returns to the first-run screen, not to a storage choice.
       renderSetup(root, store, "github", () => { showGithubForm = false; renderAll(); });
       return;
     }
     renderFirstRun(root, store, {
-      onGithub: () => { showGithubForm = true; renderAll(); },
+      // The GitHub path drops the link: the pattern list there comes from the visitor's repo, not the seed.
+      onGithub: () => { patternLinkRead = true; showGithubForm = true; renderAll(); },
       // Before the store renders Home, or the welcome would stand between the form and the plan.
       onAccepted: markWelcomeSeen,
-      // Read only here: a visitor who already has a plan never reaches this branch, so a guide link cannot change it.
+      // The link is read here to name the pattern; it opens after the questions, on the first render that has state.
       planSearch: location.search,
+      // First-run names the pattern before any state exists, so the names come from the seed, which is what a fresh log holds.
+      // Empty once the link is dropped (the GitHub detour), or the screen would promise a pattern that no longer opens.
+      patterns: patternLinkRead ? [] : PATTERNS,
     });
     return;
   }
@@ -615,7 +618,8 @@ let resumeChecked = false;
 // A guide's "practise this" link is read once per page load: a later render must not pull the visitor back to it.
 let patternLinkRead = false;
 /**
- * Opens the pattern named by `?pattern=` on the Topics page, for a visitor who already has a plan.
+ * Opens the pattern named by `?pattern=` on the Topics page, for a visitor who has a plan or has just answered the
+ * first-run questions.
  * Sets `activeTab` directly, not through actions.switchTab, so nothing is stored and a reload without the
  * parameter returns to the visitor's own last tab.
  */

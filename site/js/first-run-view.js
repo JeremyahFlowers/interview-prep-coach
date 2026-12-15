@@ -10,7 +10,7 @@
 import { esc } from "./ui.js";
 import { pitchHtml } from "./pitch.js";
 import { todayISO } from "./logic.js";
-import { prefillDate } from "./guide-link.js";
+import { prefillDate, linkedPatternId } from "./guide-link.js";
 import { LEVELS } from "./prep.js";
 import { validateIntake, intakeToPlan, applyIntake, MIN_HOURS_PER_WEEK, MAX_HOURS_PER_WEEK, FIRST_RUN_MESSAGE } from "./intake.js";
 
@@ -18,7 +18,7 @@ import { validateIntake, intakeToPlan, applyIntake, MIN_HOURS_PER_WEEK, MAX_HOUR
 const TESTID = Object.freeze({
   screen: "first-run", date: "first-run-date", level: "first-run-level", hours: "first-run-hours",
   submit: "first-run-submit", error: "first-run-error", privacy: "first-run-privacy", github: "first-run-github",
-  demoLink: "first-run-demo-link",
+  demoLink: "first-run-demo-link", pattern: "first-run-pattern",
 });
 
 const DEFAULT_LEVEL = "mid";
@@ -34,6 +34,15 @@ const STORAGE_REFUSED_MESSAGE = "This browser won't let the page save anything, 
 const levelOptions = (selected) => LEVELS.map((l) => `
   <option value="${esc(l.key)}"${l.key === selected ? " selected" : ""}>${esc(l.label)}</option>`).join("");
 
+/**
+ * The display name of the pattern a guide link will open once the questions are answered, or "" when the link names
+ * nothing the app has (so the screen is then exactly what it was without the link).
+ */
+function openingName(planSearch, patterns) {
+  const id = linkedPatternId(planSearch, patterns.map((p) => p.id));
+  return patterns.find((p) => p.id === id)?.name ?? "";
+}
+
 /** The three answers as typed, from a form element. */
 function readForm(formEl) {
   const form = new FormData(formEl);
@@ -41,14 +50,15 @@ function readForm(formEl) {
 }
 
 /** The form, filled with `values` (the person's last entry after a refusal) and an optional refusal message. */
-function formHtml({ values, error, today }) {
+function formHtml({ values, error, today, patternName }) {
   const refusal = (field) => (error?.field === field
     ? `<p class="banner banner-warn small" role="alert" data-testid="${TESTID.error}">${esc(error.message)}</p>` : "");
   return `
     <div class="card setup-card" data-testid="${TESTID.screen}">
       ${pitchHtml()}
       <h2>Get a plan for your interview</h2>
-      <p class="muted">Three questions, then you land on a week plan and a first problem to try.</p>
+      <p class="muted">Three questions, then you land on a week plan and a first problem to try.</p>${patternName
+        ? `\n      <p class="muted" data-testid="${TESTID.pattern}">After these three questions we'll open ${esc(patternName)}.</p>` : ""}
       <form id="${FORM_ID}" class="form">
         <label class="field"><span class="label">Interview date (leave blank if you don't have one yet)</span>
           <input class="input" type="date" name="date" min="${esc(today)}" value="${esc(values.date)}"
@@ -82,18 +92,21 @@ function formHtml({ values, error, today }) {
  *   it to mark the welcome seen first, because `store.init()` renders Home and would otherwise show the welcome.
  * @param {string} [options.today] ISO day, injectable so tests need no clock. When omitted, each submit reads the clock
  *   itself: a form left open past midnight must not judge the interview date against the day it was drawn.
+ * @param {readonly { id: string, name: string }[]} [options.patterns] the patterns the app has; with a valid `pattern`
+ *   in `planSearch` the screen says which one opens after the questions. The shell passes them, so this view imports no data.
  * @param {string} [options.planSearch] the page's query string; a valid `weeks` count from a guide page pre-fills the
  *   interview date. Nothing is stored until the person submits.
  */
 export function renderFirstRun(root, store, options) {
   // Destructured in the body: the reference check reads a parameter list with a default call in it as no parameters.
-  const { onGithub, onAccepted = () => {}, today: fixedToday, planSearch = "" } = options;
+  const { onGithub, onAccepted = () => {}, today: fixedToday, planSearch = "", patterns = [] } = options;
+  const patternName = openingName(planSearch, patterns);
   const drawnOn = fixedToday ?? todayISO();
   /** Re-draws the form with what the person typed, so a refusal never costs them their entries. */
   const showRefusal = (raw, error) => show(
     { date: String(raw.date ?? ""), level: raw.level || DEFAULT_LEVEL, hours: String(raw.hours ?? "") }, error);
   const show = (values, error) => {
-    root.innerHTML = formHtml({ values, error, today: drawnOn });
+    root.innerHTML = formHtml({ values, error, today: drawnOn, patternName });
     const formEl = root.querySelector(`#${FORM_ID}`);
     formEl.addEventListener("submit", (e) => {
       e.preventDefault();
