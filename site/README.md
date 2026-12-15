@@ -21,3 +21,13 @@ Everything in the app is free and stays free.
 - [Sliding Window pattern for coding interviews](https://jeremyahflowers.github.io/interview-prep-coach/sliding-window-pattern.html)
 - [Graph Traversal pattern for coding interviews](https://jeremyahflowers.github.io/interview-prep-coach/graphs-bfs-dfs-pattern.html)
 - [Binary search pattern for coding interviews](https://jeremyahflowers.github.io/interview-prep-coach/binary-search-pattern.html)
+
+## Read the guides on GitHub
+
+- [4-week coding interview study plan](guides/study-plan-4-weeks.md)
+- [8-week coding interview study plan](guides/study-plan-8-weeks.md)
+- [12-week coding interview study plan](guides/study-plan-12-weeks.md)
+- [Two Pointers pattern for coding interviews](guides/two-pointers-pattern.md)
+- [Sliding Window pattern for coding interviews](guides/sliding-window-pattern.md)
+- [Graph Traversal pattern for coding interviews](guides/graphs-bfs-dfs-pattern.md)
+- [Binary search pattern for coding interviews](guides/binary-search-pattern.md)
