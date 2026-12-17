@@ -7,11 +7,23 @@
   <meta name="description" content="Binary search for coding interviews: when to reach for it, the invariant to keep, common mistakes, and step-by-step worked examples." />
   <link rel="canonical" href="https://jeremyahflowers.github.io/interview-prep-coach/binary-search-pattern.html" />
   <link rel="stylesheet" href="styles.css" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Interview Prep Coach" />
+  <meta property="og:title" content="Binary search pattern for coding interviews · Interview Prep Coach" />
+  <meta property="og:description" content="Binary search for coding interviews: when to reach for it, the invariant to keep, common mistakes, and step-by-step worked examples." />
+  <meta property="og:url" content="https://jeremyahflowers.github.io/interview-prep-coach/binary-search-pattern.html" />
+  <meta property="og:image" content="https://jeremyahflowers.github.io/interview-prep-coach/og/binary-search-pattern.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:alt" content="Binary search pattern for coding interviews" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Binary search pattern for coding interviews","description":"Binary search for coding interviews: when to reach for it, the invariant to keep, common mistakes, and step-by-step worked examples.","dateModified":"2026-12-16","url":"https://jeremyahflowers.github.io/interview-prep-coach/binary-search-pattern.html","mainEntityOfPage":"https://jeremyahflowers.github.io/interview-prep-coach/binary-search-pattern.html","author":{"@type":"Organization","name":"Interview Prep Coach","url":"https://jeremyahflowers.github.io/interview-prep-coach/"},"publisher":{"@type":"Organization","name":"Interview Prep Coach","url":"https://jeremyahflowers.github.io/interview-prep-coach/"},"isAccessibleForFree":true}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"When should you use binary search in a coding interview?","acceptedAnswer":{"@type":"Answer","text":"sorted minimize the maximum / maximize the minimum a boundary between a false region and a true region answer needs to be O(log n)"}},{"@type":"Question","name":"What invariant does binary search keep?","acceptedAnswer":{"@type":"Answer","text":"lo and hi always bracket a range that contains the answer, and the predicate flips exactly once inside it."}},{"@type":"Question","name":"What are the common mistakes with binary search?","acceptedAnswer":{"@type":"Answer","text":"Infinite loops when mid doesn't actually shrink the range on every iteration. Mixing up lo \u003c= hi (searching for an exact index) with lo \u003c hi (searching for a boundary). mid = (lo + hi) / 2 overflowing — use lo + (hi - lo) / 2 in fixed-width integer languages."}}]}</script>
 </head>
 <body>
   <main class="page-read" data-testid="pattern-guide-page" data-pattern="binary-search">
     <h1>Binary search pattern for coding interviews</h1>
-    <p class="muted" data-testid="guide-updated">Updated <time datetime="2026-12-15">2026-12-15</time></p>
+    <p class="muted" data-testid="guide-updated">Updated <time datetime="2026-12-16">2026-12-16</time></p>
     <p><a href="./" data-testid="pattern-guide-back">Back to Interview Prep Coach</a></p>
     <p>Guess the middle, and let &#39;too high&#39; or &#39;too low&#39; throw away half the remaining guesses every time.</p>
     <p>Halve the search space using a monotonic predicate — &#39;is this value good enough&#39; — even when the input doesn&#39;t look sorted at first glance.</p>
@@ -66,5 +78,6 @@
     </section>
     <p><a href="study-plan-4-weeks.html" data-testid="guide-next">Next guide: 4-week coding interview study plan</a></p>
   </main>
+<footer id="support-footer" class="support-footer"><a href="https://github.com/sponsors/JeremyahFlowers" target="_blank" rel="noopener noreferrer" data-testid="support-link">Support this project</a></footer>
 </body>
 </html>

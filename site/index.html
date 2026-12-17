@@ -10,6 +10,17 @@
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
   <meta name="theme-color" content="#123B3A" />
   <link rel="stylesheet" href="styles.css" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Interview Prep Coach" />
+  <meta property="og:title" content="Interview Prep Coach" />
+  <meta property="og:description" content="Interview Prep Coach: a spaced-repetition tracker, weak-pattern dashboard and mock-interview trainer for coding interview prep." />
+  <meta property="og:url" content="https://jeremyahflowers.github.io/interview-prep-coach/" />
+  <meta property="og:image" content="https://jeremyahflowers.github.io/interview-prep-coach/og/index.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:alt" content="Interview Prep Coach" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Interview Prep Coach","description":"Interview Prep Coach: a spaced-repetition tracker, weak-pattern dashboard and mock-interview trainer for coding interview prep.","url":"https://jeremyahflowers.github.io/interview-prep-coach/","applicationCategory":"EducationalApplication","isAccessibleForFree":true}</script>
 </head>
 <body>
   <!-- The nav is two rows of buttons, so without this a keyboard user tabs
@@ -41,12 +52,13 @@
   </header>
   <nav id="tab-nav" class="tab-nav" aria-label="Sections" hidden></nav>
   <main id="view-root" tabindex="-1"></main>
-  <!-- Outside <main> on purpose: every view swap replaces <main>, so a footer in here is never removed. Filled and
-       unhidden by app.js (js/support-link.js); stays hidden if that script never runs. -->
-  <footer id="support-footer" class="support-footer" hidden></footer>
-  <!-- Plain markup outside #support-footer: that footer stays hidden until JS runs and support-link.js replaces its
-       contents. These links must show without JS. whats-new.html is written by the build from CHANGELOG.md; the build
-       fills the marker below with one link to every guide page it writes, so no guide file is named here. -->
+  <!-- Outside <main> on purpose: every view swap replaces <main>, so a footer in here is never removed. The build
+       fills this element with the one support link (scripts/lib/support-footer.mjs), so it shows without JS; app.js then
+       repaints the same single link (js/support-link.js). In this source file it stays hidden and empty. -->
+  <footer id="support-footer" class="support-footer"><a href="https://github.com/sponsors/JeremyahFlowers" target="_blank" rel="noopener noreferrer" data-testid="support-link">Support this project</a></footer>
+  <!-- Plain markup outside #support-footer. These links must show without JS. whats-new.html is written by the build
+       from CHANGELOG.md; the build fills the marker below with one link to every guide page it writes, so no guide
+       file is named here. -->
   <p class="support-footer"><a href="whats-new.html" data-testid="whats-new-link">What's new</a> · Free study guides:
     <a href="study-plan-4-weeks.html" data-testid="home-guide-study-plan-4-weeks">4-week coding interview study plan</a> ·
     <a href="study-plan-8-weeks.html" data-testid="home-guide-study-plan-8-weeks">8-week coding interview study plan</a> ·

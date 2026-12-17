@@ -32,6 +32,18 @@ function supportLinkHtml() {
 }
 
 /**
+ * The whole footer element, for the build to write into pages so the link exists without JavaScript. When live it
+ * holds the same single anchor paintSupportLink paints; otherwise it is hidden and empty, as index.html's source is.
+ *
+ * @param {{live?: boolean}} [options] `live` defaults to SPONSORS_PAGE_LIVE, which stays private to this file.
+ * @returns {string} HTML for one footer element.
+ */
+export function supportFooterHtml({ live = SPONSORS_PAGE_LIVE } = {}) {
+  const open = `<footer id="${SUPPORT.footerId}" class="support-footer"`;
+  return live ? `${open}>${supportLinkHtml()}</footer>` : `${open} hidden></footer>`;
+}
+
+/**
  * Fills the footer and unhides it when the Sponsors page is live; otherwise empties and hides it.
  * Quietly does nothing on a page without the footer.
  *

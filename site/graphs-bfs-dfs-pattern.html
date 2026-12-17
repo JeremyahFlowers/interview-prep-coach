@@ -7,11 +7,23 @@
   <meta name="description" content="Graph Traversal: General BFS/DFS over graphs — islands, connected components, shortest unweighted path. How to recognize it, its invariant, common pitfalls and worked examples." />
   <link rel="canonical" href="https://jeremyahflowers.github.io/interview-prep-coach/graphs-bfs-dfs-pattern.html" />
   <link rel="stylesheet" href="styles.css" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Interview Prep Coach" />
+  <meta property="og:title" content="Graph Traversal pattern for coding interviews · Interview Prep Coach" />
+  <meta property="og:description" content="Graph Traversal: General BFS/DFS over graphs — islands, connected components, shortest unweighted path. How to recognize it, its invariant, common pitfalls and worked examples." />
+  <meta property="og:url" content="https://jeremyahflowers.github.io/interview-prep-coach/graphs-bfs-dfs-pattern.html" />
+  <meta property="og:image" content="https://jeremyahflowers.github.io/interview-prep-coach/og/graphs-bfs-dfs-pattern.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:alt" content="Graph Traversal pattern for coding interviews" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Graph Traversal pattern for coding interviews","description":"Graph Traversal: General BFS/DFS over graphs — islands, connected components, shortest unweighted path. How to recognize it, its invariant, common pitfalls and worked examples.","dateModified":"2026-12-16","url":"https://jeremyahflowers.github.io/interview-prep-coach/graphs-bfs-dfs-pattern.html","mainEntityOfPage":"https://jeremyahflowers.github.io/interview-prep-coach/graphs-bfs-dfs-pattern.html","author":{"@type":"Organization","name":"Interview Prep Coach","url":"https://jeremyahflowers.github.io/interview-prep-coach/"},"publisher":{"@type":"Organization","name":"Interview Prep Coach","url":"https://jeremyahflowers.github.io/interview-prep-coach/"},"isAccessibleForFree":true}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"When should you use Graph Traversal in a coding interview?","acceptedAnswer":{"@type":"Answer","text":"number of islands / connected components clone a graph shortest path in an unweighted graph does a path exist between A and B flood fill"}},{"@type":"Question","name":"What invariant does Graph Traversal keep?","acceptedAnswer":{"@type":"Answer","text":"A node is only ever processed once — the visited set is what turns a graph (which can have cycles) into something as safe to walk as a tree."}},{"@type":"Question","name":"What are the common mistakes with Graph Traversal?","acceptedAnswer":{"@type":"Answer","text":"Forgetting the visited set entirely — infinite loop on any cycle. Marking a node visited when it's dequeued instead of when it's enqueued in BFS — lets it enter the queue multiple times before being processed. Using DFS to find a shortest path — DFS finds some path, not the shortest one; that needs BFS (unweighted) or Dijkstra (weighted)."}}]}</script>
 </head>
 <body>
   <main class="page-read" data-testid="pattern-guide-page" data-pattern="graphs-bfs-dfs">
     <h1>Graph Traversal pattern for coding interviews</h1>
-    <p class="muted" data-testid="guide-updated">Updated <time datetime="2026-12-15">2026-12-15</time></p>
+    <p class="muted" data-testid="guide-updated">Updated <time datetime="2026-12-16">2026-12-16</time></p>
     <p><a href="./" data-testid="pattern-guide-back">Back to Interview Prep Coach</a></p>
     <p><a href="./?pattern=graphs-bfs-dfs" data-testid="pattern-guide-practice">Practise Graph Traversal in Interview Prep Coach</a></p>
     <p class="muted">Opens this pattern in the coach. New here? Answer three short questions first, and it opens straight after.</p>
@@ -61,5 +73,6 @@
     </section>
     <p><a href="binary-search-pattern.html" data-testid="guide-next">Next guide: Binary search pattern for coding interviews</a></p>
   </main>
+<footer id="support-footer" class="support-footer"><a href="https://github.com/sponsors/JeremyahFlowers" target="_blank" rel="noopener noreferrer" data-testid="support-link">Support this project</a></footer>
 </body>
 </html>

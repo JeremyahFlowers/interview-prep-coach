@@ -7,11 +7,23 @@
   <meta name="description" content="Sliding Window: Variable- or fixed-size window scanned across a string or array. How to recognize it, its invariant, common pitfalls and worked examples." />
   <link rel="canonical" href="https://jeremyahflowers.github.io/interview-prep-coach/sliding-window-pattern.html" />
   <link rel="stylesheet" href="styles.css" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Interview Prep Coach" />
+  <meta property="og:title" content="Sliding Window pattern for coding interviews · Interview Prep Coach" />
+  <meta property="og:description" content="Sliding Window: Variable- or fixed-size window scanned across a string or array. How to recognize it, its invariant, common pitfalls and worked examples." />
+  <meta property="og:url" content="https://jeremyahflowers.github.io/interview-prep-coach/sliding-window-pattern.html" />
+  <meta property="og:image" content="https://jeremyahflowers.github.io/interview-prep-coach/og/sliding-window-pattern.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:alt" content="Sliding Window pattern for coding interviews" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Sliding Window pattern for coding interviews","description":"Sliding Window: Variable- or fixed-size window scanned across a string or array. How to recognize it, its invariant, common pitfalls and worked examples.","dateModified":"2026-12-16","url":"https://jeremyahflowers.github.io/interview-prep-coach/sliding-window-pattern.html","mainEntityOfPage":"https://jeremyahflowers.github.io/interview-prep-coach/sliding-window-pattern.html","author":{"@type":"Organization","name":"Interview Prep Coach","url":"https://jeremyahflowers.github.io/interview-prep-coach/"},"publisher":{"@type":"Organization","name":"Interview Prep Coach","url":"https://jeremyahflowers.github.io/interview-prep-coach/"},"isAccessibleForFree":true}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"When should you use Sliding Window in a coding interview?","acceptedAnswer":{"@type":"Answer","text":"substring / subarray contiguous at most K / exactly K distinct longest or shortest satisfying a condition"}},{"@type":"Question","name":"What invariant does Sliding Window keep?","acceptedAnswer":{"@type":"Answer","text":"The window always satisfies — or is actively being brought back to satisfy — the constraint, and the aggregate exactly reflects the window's current contents."}},{"@type":"Question","name":"What are the common mistakes with Sliding Window?","acceptedAnswer":{"@type":"Answer","text":"Using if to shrink when the window is variable-size and needs a while. Updating the aggregate on expand but forgetting to undo it on contract. Off-by-one on window length: it's right - left + 1, not right - left."}}]}</script>
 </head>
 <body>
   <main class="page-read" data-testid="pattern-guide-page" data-pattern="sliding-window">
     <h1>Sliding Window pattern for coding interviews</h1>
-    <p class="muted" data-testid="guide-updated">Updated <time datetime="2026-12-15">2026-12-15</time></p>
+    <p class="muted" data-testid="guide-updated">Updated <time datetime="2026-12-16">2026-12-16</time></p>
     <p><a href="./" data-testid="pattern-guide-back">Back to Interview Prep Coach</a></p>
     <p><a href="./?pattern=sliding-window" data-testid="pattern-guide-practice">Practise Sliding Window in Interview Prep Coach</a></p>
     <p class="muted">Opens this pattern in the coach. New here? Answer three short questions first, and it opens straight after.</p>
@@ -61,5 +73,6 @@
     </section>
     <p><a href="graphs-bfs-dfs-pattern.html" data-testid="guide-next">Next guide: Graph Traversal pattern for coding interviews</a></p>
   </main>
+<footer id="support-footer" class="support-footer"><a href="https://github.com/sponsors/JeremyahFlowers" target="_blank" rel="noopener noreferrer" data-testid="support-link">Support this project</a></footer>
 </body>
 </html>

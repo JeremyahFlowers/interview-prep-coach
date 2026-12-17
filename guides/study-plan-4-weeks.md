@@ -2,7 +2,7 @@
 
 This guide is also on the web: [read it on the live site](https://jeremyahflowers.github.io/interview-prep-coach/study-plan-4-weeks.html) · [open Interview Prep Coach](https://jeremyahflowers.github.io/interview-prep-coach/), free in your browser.
 
-Updated 2026-12-14
+Updated 2026-12-16
 
 [Back to Interview Prep Coach](https://jeremyahflowers.github.io/interview-prep-coach/)
 

@@ -31,6 +31,9 @@ const CACHE = `ledger-shell-${APP_VERSION}`;
 // topic. The fetch handler caches whatever is actually requested, so they're
 // available offline once used, which is the right trade: you pay for what you
 // open, and what you've opened keeps working on a train.
+// The build appends every root page it writes beyond this list (whats-new.html and each guide from the guide manifest)
+// as it copies this file to dist/, so the manifest stays the only list of guides and adding one needs no edit here.
+// Do not list those pages by hand: the build refuses a worker that already does.
 const SHELL = [
   "./",
   "./index.html",
@@ -111,6 +114,15 @@ const SHELL = [
   "./js/public-repo.js",
   "./js/state-health.js",
   "./js/stats.js",
+  "./whats-new.html",
+  "./study-plan-4-weeks.html",
+  "./study-plan-8-weeks.html",
+  "./study-plan-12-weeks.html",
+  "./study-plans.html",
+  "./two-pointers-pattern.html",
+  "./sliding-window-pattern.html",
+  "./graphs-bfs-dfs-pattern.html",
+  "./binary-search-pattern.html",
 ];
 
 self.addEventListener("install", (event) => {
