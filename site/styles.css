@@ -1859,10 +1859,12 @@ input[type="checkbox"]:focus-visible {
 /* The demo's way back to the real app: plain text beside the badge, not a button, so it never competes with the app. */
 .channel-exit { align-self: center; color: inherit; text-decoration: underline; }
 
-/* The "Support this project" footer: quiet text outside <main>, so it is on every screen without competing with any. */
-.support-footer { padding: 1rem; text-align: center; font-size: 0.8rem; color: var(--text-muted); }
-.support-footer a { color: inherit; text-decoration: underline; }
-.support-footer a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* The "Support this project" footer and the guides' "Share this guide" row: quiet text outside <main>, so they are on every
+   screen without competing with any. */
+.support-footer, .share-row { padding: 1rem; text-align: center; font-size: 0.8rem; color: var(--text-muted); }
+.support-footer a, .share-row a { color: inherit; text-decoration: underline; }
+.support-footer a:focus-visible, .share-row a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.share-row a { margin: 0 0.35rem; }
 /* Wraps so the eight guide entries take a few lines on a phone, not eight. */
 .guide-index ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; }
 .guide-index [aria-current="page"] { color: var(--text-muted); }
