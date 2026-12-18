@@ -11,7 +11,7 @@ import {
   parseBoxIntervals, validateBoxIntervals, syncFootprint, formatBytes,
   dayTimerElapsedMs, dayTimerAdjustmentMin, adjustDayTimer,
   questionMinutes, planMinutes, questionPlan, READ_MINUTES, REFLECT_MINUTES, inspectImport,
-  describeState, todayISO, exactDayOf, isRecord} from "./logic.js";
+  describeState, todayISO, isRecord} from "./logic.js";
 import { splitBudget, designShare, designAttempts } from "./design-logic.js";
 import { APP_VERSION, RELEASED } from "./version.js";
 import { migrateState } from "./seed.js";
@@ -21,7 +21,7 @@ import { esc, toast, downloadState, downloadFile, DOWNLOADED_TOAST, confirmLoss 
 import { calendarFile, appAddressOf, CALENDAR_REFUSAL } from "./calendar-file.js";
 import {
   STARTING_POINTS, TARGETS, LEVELS, INTENSITIES, DEFAULT_PREP,
-  prepOf, prepStatus, dayPlan, applyIntensity, planStart, dailyBand, ignoredSavedDates,
+  prepOf, prepStatus, dayPlan, applyIntensity, setInterviewDate, dailyBand, ignoredSavedDates,
 } from "./prep.js";
 import { LANGUAGES, fluencySummary } from "./fluency.js";
 import { passedReadoutHtml } from "./after-interview.js";
@@ -892,15 +892,7 @@ function wirePrepSection(root, store) {
   });
 
   root.querySelector('#prep-when input[name="targetDate"]')?.addEventListener("change", (e) => {
-    const value = e.target.value || null;
-    save((prep) => {
-      prep.targetDate = value;
-      // The phases divide the span between starting and the date, so a plan
-      // with no start has nothing to divide. A saved start that is not a real
-      // day reads as no start, so it is replaced rather than kept forever.
-      if (value && !exactDayOf(prep.startedOn)) prep.startedOn = planStart();
-      if (!value) prep.startedOn = null;
-    }, "Ledger: prep — interview date");
+    store.mutate((s) => setInterviewDate(s, e.target.value || null), "Ledger: prep — interview date");
   });
 
   // Rebuilt from the saved plan at click time, so a plan changed since the render is what gets downloaded.

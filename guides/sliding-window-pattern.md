@@ -2,7 +2,7 @@
 
 This guide is also on the web: [read it on the live site](https://jeremyahflowers.github.io/interview-prep-coach/sliding-window-pattern.html) · [open Interview Prep Coach](https://jeremyahflowers.github.io/interview-prep-coach/), free in your browser.
 
-Updated 2026-12-17
+Updated 2026-12-18
 
 [Back to Interview Prep Coach](https://jeremyahflowers.github.io/interview-prep-coach/)
 

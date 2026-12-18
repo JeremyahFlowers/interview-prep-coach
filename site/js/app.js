@@ -5,6 +5,7 @@ import { renderSetup, renderConflict, renderUnreadableLocal } from "./setup-view
 import { renderFirstRun } from "./first-run-view.js";
 import { PATTERNS } from "./seed.js";
 import { linkedPatternId } from "./guide-link.js";
+import { createDateMove, showDateMove } from "./date-move-view.js";
 import { statusChip } from "./status-chip.js";
 import { renderQuiz, renderWarmup } from "./drill-view.js";
 import { renderSettings } from "./settings-view.js";
@@ -34,7 +35,7 @@ import {
 } from "./session-view.js";
 import {
   computePlantState, dueProblems, allAttempts, patternStats, systemDesignUnlock,
-  backlogProblems, progressSummary, startDayTimer, stopDayTimer,
+  backlogProblems, progressSummary, startDayTimer, stopDayTimer, todayISO,
 } from "./logic.js";
 
 import { navIcon } from "./icons.js";
@@ -53,13 +54,19 @@ import { SUPPORT, paintSupportLink } from "./support-link.js";
 
 const ACTIVE_TAB_KEY = storageKey("ledger.activeTab");
 
+/** Home, plus the offer to move the interview date when the page was opened from a guide's date form. */
+function renderHome(root, store, actions) {
+  views.renderDashboard(root, store, actions);
+  showDateMove(root, { offer: dateMove, store, today: todayISO(), rerender: actions.rerender, notify: toast });
+}
+
 // The nav reads like a table of contents, not a junk drawer: Home is the
 // cover page; everything else lives in one of a few named chapters, each
 // with its own index card explaining what's inside and when to reach for
 // it. Landing on a chapter's own tab shows that index by default — a
 // specific page inside it is always one more click, never the first click.
 const STANDALONE = {
-  dashboard: { label: "Home", icon: "home", render: views.renderDashboard },
+  dashboard: { label: "Home", icon: "home", render: renderHome },
   settings: { label: "Settings", icon: "settings", render: renderSettings },
 };
 
@@ -517,6 +524,8 @@ function renderAll() {
   applyPageWidth();
 
   if (store.status === "unconfigured") {
+    // First-run pre-fills the linked date; a later offer would ask to undo what the visitor just chose there.
+    dateMove.close();
     if (showGithubForm) {
       // Back from the GitHub form returns to the first-run screen, not to a storage choice.
       renderSetup(root, store, "github", () => { showGithubForm = false; renderAll(); });
@@ -617,6 +626,8 @@ let showGithubForm = false;
 let resumeChecked = false;
 // A guide's "practise this" link is read once per page load: a later render must not pull the visitor back to it.
 let patternLinkRead = false;
+// Same rule for a guide's date: offered on Home once per page load, never again after an answer.
+const dateMove = createDateMove(location.search);
 /**
  * Opens the pattern named by `?pattern=` on the Topics page, for a visitor who has a plan or has just answered the
  * first-run questions.

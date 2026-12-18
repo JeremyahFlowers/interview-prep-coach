@@ -512,4 +512,19 @@ export function planStart(today = todayISO()) {
   return today;
 }
 
+/**
+ * Sets (or clears) the interview date on `state`, which must be a draft inside `store.mutate`. The one rule behind
+ * Settings' date field and the "move your date" offer, so the two cannot disagree about `startedOn`.
+ */
+export function setInterviewDate(state, value, today = todayISO()) {
+  const prep = { ...DEFAULT_PREP, ...(state.settings.prep || {}) };
+  state.settings.prep = prep;
+  prep.targetDate = value || null;
+  // The phases divide the span between starting and the date, so a plan
+  // with no start has nothing to divide. A saved start that is not a real
+  // day reads as no start, so it is replaced rather than kept forever.
+  if (prep.targetDate && !exactDayOf(prep.startedOn)) prep.startedOn = planStart(today);
+  if (!prep.targetDate) prep.startedOn = null;
+}
+
 export { addDaysISO };

@@ -67,6 +67,7 @@ const SHELL = [
   "./js/setup-view.js",
   "./js/first-run-view.js",
   "./js/guide-link.js",
+  "./js/date-move-view.js",
   "./js/intake.js",
   "./js/status-chip.js",
   "./js/logic.js",
