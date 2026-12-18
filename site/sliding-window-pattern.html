@@ -17,13 +17,20 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:alt" content="Sliding Window pattern for coding interviews" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Sliding Window pattern for coding interviews","description":"Sliding Window: Variable- or fixed-size window scanned across a string or array. How to recognize it, its invariant, common pitfalls and worked examples.","dateModified":"2026-12-16","url":"https://jeremyahflowers.github.io/interview-prep-coach/sliding-window-pattern.html","mainEntityOfPage":"https://jeremyahflowers.github.io/interview-prep-coach/sliding-window-pattern.html","author":{"@type":"Organization","name":"Interview Prep Coach","url":"https://jeremyahflowers.github.io/interview-prep-coach/"},"publisher":{"@type":"Organization","name":"Interview Prep Coach","url":"https://jeremyahflowers.github.io/interview-prep-coach/"},"isAccessibleForFree":true}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Sliding Window pattern for coding interviews","description":"Sliding Window: Variable- or fixed-size window scanned across a string or array. How to recognize it, its invariant, common pitfalls and worked examples.","dateModified":"2026-12-17","url":"https://jeremyahflowers.github.io/interview-prep-coach/sliding-window-pattern.html","mainEntityOfPage":"https://jeremyahflowers.github.io/interview-prep-coach/sliding-window-pattern.html","author":{"@type":"Organization","name":"Interview Prep Coach","url":"https://jeremyahflowers.github.io/interview-prep-coach/"},"publisher":{"@type":"Organization","name":"Interview Prep Coach","url":"https://jeremyahflowers.github.io/interview-prep-coach/"},"isAccessibleForFree":true}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"When should you use Sliding Window in a coding interview?","acceptedAnswer":{"@type":"Answer","text":"substring / subarray contiguous at most K / exactly K distinct longest or shortest satisfying a condition"}},{"@type":"Question","name":"What invariant does Sliding Window keep?","acceptedAnswer":{"@type":"Answer","text":"The window always satisfies — or is actively being brought back to satisfy — the constraint, and the aggregate exactly reflects the window's current contents."}},{"@type":"Question","name":"What are the common mistakes with Sliding Window?","acceptedAnswer":{"@type":"Answer","text":"Using if to shrink when the window is variable-size and needs a while. Updating the aggregate on expand but forgetting to undo it on contract. Off-by-one on window length: it's right - left + 1, not right - left."}}]}</script>
 </head>
 <body>
   <main class="page-read" data-testid="pattern-guide-page" data-pattern="sliding-window">
     <h1>Sliding Window pattern for coding interviews</h1>
-    <p class="muted" data-testid="guide-updated">Updated <time datetime="2026-12-16">2026-12-16</time></p>
+    <p class="muted" data-testid="guide-updated">Updated <time datetime="2026-12-17">2026-12-17</time></p>
+  <form class="card guide-date-form" method="get" action="./" data-testid="guide-date-form">
+    <label for="guide-date-input">Your interview date</label>
+    <input type="date" id="guide-date-input" name="interview" required data-testid="guide-date-input" />
+    <input type="hidden" name="pattern" value="sliding-window" />
+    <button type="submit" data-testid="guide-date-submit">Plan my weeks</button>
+    <p class="muted">Opens the coach with this date filled in, ready to plan each week up to it. No account: your plan is kept in this browser.</p>
+  </form>
     <p><a href="./" data-testid="pattern-guide-back">Back to Interview Prep Coach</a></p>
     <p><a href="./?pattern=sliding-window" data-testid="pattern-guide-practice">Practise Sliding Window in Interview Prep Coach</a></p>
     <p class="muted">Opens this pattern in the coach. New here? Answer three short questions first, and it opens straight after.</p>

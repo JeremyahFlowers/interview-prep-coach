@@ -24,6 +24,13 @@
   <main class="page-read" data-testid="pattern-guide-page" data-pattern="binary-search">
     <h1>Binary search pattern for coding interviews</h1>
     <p class="muted" data-testid="guide-updated">Updated <time datetime="2026-12-16">2026-12-16</time></p>
+  <form class="card guide-date-form" method="get" action="./" data-testid="guide-date-form">
+    <label for="guide-date-input">Your interview date</label>
+    <input type="date" id="guide-date-input" name="interview" required data-testid="guide-date-input" />
+    <input type="hidden" name="pattern" value="binary-search" />
+    <button type="submit" data-testid="guide-date-submit">Plan my weeks</button>
+    <p class="muted">Opens the coach with this date filled in, ready to plan each week up to it. No account: your plan is kept in this browser.</p>
+  </form>
     <p><a href="./" data-testid="pattern-guide-back">Back to Interview Prep Coach</a></p>
     <p>Guess the middle, and let &#39;too high&#39; or &#39;too low&#39; throw away half the remaining guesses every time.</p>
     <p>Halve the search space using a monotonic predicate — &#39;is this value good enough&#39; — even when the input doesn&#39;t look sorted at first glance.</p>

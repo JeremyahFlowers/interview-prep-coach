@@ -94,8 +94,8 @@ function formHtml({ values, error, today, patternName }) {
  *   itself: a form left open past midnight must not judge the interview date against the day it was drawn.
  * @param {readonly { id: string, name: string }[]} [options.patterns] the patterns the app has; with a valid `pattern`
  *   in `planSearch` the screen says which one opens after the questions. The shell passes them, so this view imports no data.
- * @param {string} [options.planSearch] the page's query string; a valid `weeks` count from a guide page pre-fills the
- *   interview date. Nothing is stored until the person submits.
+ * @param {string} [options.planSearch] the page's query string; a valid `interview` day (else a valid `weeks` count) from a guide
+ *   page pre-fills the interview date. Nothing is stored until the person submits.
  */
 export function renderFirstRun(root, store, options) {
   // Destructured in the body: the reference check reads a parameter list with a default call in it as no parameters.
