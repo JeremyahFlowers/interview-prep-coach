@@ -19,7 +19,7 @@
 // chart, because it gets believed.
 
 import {
-  esc, pct, mins, fmtDate, NO_DAY, toast, outcomeLabel, downloadFile, outcomeClass,
+  esc, pct, mins, fmtDate, NO_DAY, toast, outcomeLabel, downloadFile, DOWNLOADED_TOAST, outcomeClass,
 } from "./ui.js";
 import { emptyState } from "./chrome.js";
 import { quoteLines, inlineText } from "./markdown-text.js";
@@ -249,7 +249,7 @@ export function weekToMarkdown(state, week) {
 function wireWeek(root, store, week, actions) {
   root.querySelector("#export-week")?.addEventListener("click", () => {
     downloadFile(`week-${week.endISO}.md`, weekToMarkdown(store.state, week), "text/markdown");
-    toast("Downloaded.");
+    toast(DOWNLOADED_TOAST);
   });
   root.querySelectorAll(".card [data-open-problem]").forEach((btn) => {
     btn.addEventListener("click", () => actions.openProblem(btn.dataset.openProblem));

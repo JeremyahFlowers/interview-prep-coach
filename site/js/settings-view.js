@@ -17,7 +17,8 @@ import { APP_VERSION, RELEASED } from "./version.js";
 import { migrateState } from "./seed.js";
 import { resetWelcome } from "./welcome.js";
 import { recentFaults, clearFaults, report, AppError, IMPORT_UNPARSEABLE, IMPORT_INVALID } from "./errors.js";
-import { esc, toast, downloadState, confirmLoss } from "./ui.js";
+import { esc, toast, downloadState, downloadFile, DOWNLOADED_TOAST, confirmLoss } from "./ui.js";
+import { calendarFile, appAddressOf, CALENDAR_REFUSAL } from "./calendar-file.js";
 import {
   STARTING_POINTS, TARGETS, LEVELS, INTENSITIES, DEFAULT_PREP,
   prepOf, prepStatus, dayPlan, applyIntensity, planStart, dailyBand, ignoredSavedDates,
@@ -689,6 +690,37 @@ ${local ? storageCardHtml(store) : githubCardHtml(cfg)}
 /** Stable selectors for the notes below, named once so tests and styles do not repeat the strings. */
 const TARGET_IGNORED_TESTID = "prep-target-date-ignored";
 const START_IGNORED_TESTID = "prep-start-date-ignored";
+/** Stable selectors for the calendar block in "The run-up". */
+const CALENDAR_TESTIDS = Object.freeze({
+  button: "calendar-download", noDate: "calendar-no-date", passed: "calendar-passed",
+  noStudyDays: "calendar-no-study-days", note: "calendar-note",
+});
+const CALENDAR_SENTENCES = Object.freeze({
+  noDate: "Choose an interview date above to add your study days to your calendar.",
+  passed: "Your interview date has passed, so there are no study days left to add.",
+  noStudyDays: "Your week has no study days planned yet (set it under Your week), so the file holds only the interview day.",
+  note: "One all-day entry on each study day until your interview, each linking back here. Changed your week or date? Download it again.",
+});
+
+const calendarSentence = (testid, text) => `<p class="muted small" data-testid="${testid}">${esc(text)}</p>`;
+
+/**
+ * The calendar download for the saved plan: the button and a note, or one sentence saying why there is none. Asks the
+ * generator rather than checking the date itself, so the sentence and the file can never disagree.
+ */
+function calendarBlockHtml(state) {
+  const result = calendarFile(state, todayISO(), appAddressOf(globalThis.location));
+  if (!result.ok) {
+    return result.reason === CALENDAR_REFUSAL.passed
+      ? calendarSentence(CALENDAR_TESTIDS.passed, CALENDAR_SENTENCES.passed)
+      : calendarSentence(CALENDAR_TESTIDS.noDate, CALENDAR_SENTENCES.noDate);
+  }
+  const note = result.studyDays === 0
+    ? calendarSentence(CALENDAR_TESTIDS.noStudyDays, CALENDAR_SENTENCES.noStudyDays)
+    : calendarSentence(CALENDAR_TESTIDS.note, CALENDAR_SENTENCES.note);
+  return `<p><button type="button" class="btn btn-ghost btn-sm" id="calendar-download"
+    data-testid="${CALENDAR_TESTIDS.button}">Add study days to my calendar</button></p>${note}`;
+}
 /** The saved text is never echoed (it can be any JSON); the note only says the app cannot read it. */
 const ignoredDateWording = (which) => `The saved ${which} is not a date the app can read, so it is treated as not set.
   Choosing an interview date above replaces it.`;
@@ -758,6 +790,7 @@ function prepSectionHtml(state) {
             <span class="pill pill-muted">${esc(status.phase.label)}</span>
           </p>
           <p class="muted small">${esc(status.phase.detail)}</p>` : ""}
+        ${calendarBlockHtml(state)}
 
         <h4 class="small-heading">Where you're starting</h4>
         ${choice("startingPoint", STARTING_POINTS, prep.startingPoint)}
@@ -868,6 +901,14 @@ function wirePrepSection(root, store) {
       if (value && !exactDayOf(prep.startedOn)) prep.startedOn = planStart();
       if (!value) prep.startedOn = null;
     }, "Ledger: prep — interview date");
+  });
+
+  // Rebuilt from the saved plan at click time, so a plan changed since the render is what gets downloaded.
+  root.querySelector("#calendar-download")?.addEventListener("click", () => {
+    const result = calendarFile(store.state, todayISO(), appAddressOf(globalThis.location));
+    if (!result.ok) return;
+    downloadFile(result.filename, result.text, result.type);
+    toast(DOWNLOADED_TOAST);
   });
 
   root.querySelector("#prep-clear-date")?.addEventListener("click", () => {

@@ -219,9 +219,9 @@ export function applyIntensity(settings, key) {
   settings.dailyBudgetMin = chosen.band[1];
 }
 
-/** The interview date as a real calendar day, or null. The one reader of the
+/** The interview date as a real YYYY-MM-DD day, or null (absent, empty or not a whole real day). The one reader of the
  *  stored target, so no caller sees text that only looks like a date. */
-const targetDayOf = (state) => exactDayOf(prepOf(state).targetDate);
+export const interviewDay = (state) => exactDayOf(prepOf(state).targetDate);
 
 /** A stored date counts as present unless it is what the app writes for "no date" (null, absent or ""); present but
  *  not a whole real day means every reader treats it as not set. */
@@ -243,7 +243,7 @@ export function weeksUntil(state, today = todayISO()) {
   // The clock is a caller's argument, so it is checked like the stored dates: a bad one reads as no run-up
   // rather than as NaN weeks.
   const now = dayOf(today);
-  const day = targetDayOf(state);
+  const day = interviewDay(state);
   if (!now || !day) return null;
   return Math.max(0, Math.ceil(daysBetween(now, day) / 7));
 }
@@ -258,7 +258,7 @@ export function weeksUntil(state, today = todayISO()) {
  */
 export function interviewPassed(state, today = todayISO()) {
   const now = dayOf(today);
-  const date = targetDayOf(state);
+  const date = interviewDay(state);
   if (!now || !date) return null;
   const daysAgo = daysBetween(date, now);
   return daysAgo > 0 ? { date, daysAgo } : null;
@@ -318,7 +318,7 @@ export function prepPhase(state, today = todayISO()) {
   if (!started) return weeksOut > 8 ? PREP_PHASES.foundations : PREP_PHASES.mixed;
 
   const elapsed = Math.max(0, daysBetween(started, now));
-  const remaining = Math.max(0, daysBetween(now, targetDayOf(state)));
+  const remaining = Math.max(0, daysBetween(now, interviewDay(state)));
   const total = elapsed + remaining;
   if (total <= 0) return PREP_PHASES.simulation;
 

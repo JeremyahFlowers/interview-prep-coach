@@ -198,6 +198,9 @@ export function downloadFile(filename, text, type = "application/json") {
   setTimeout(() => URL.revokeObjectURL(url), REVOKE_DELAY_MS);
 }
 
+/** The toast every file download shows once the browser has been handed the file. */
+export const DOWNLOADED_TOAST = "Downloaded.";
+
 /** The whole log, as the JSON that syncs. This one is for moving your data;
  * a problem's history and a week's account export as Markdown instead,
  * because those are read by people. */

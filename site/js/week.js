@@ -124,6 +124,24 @@ export function itemCount(item) {
   return kind?.countable ? usableCount(item.count, kind.defaultCount) : 1;
 }
 
+/**
+ * A day's planned work in the week editor's own words ("Coding problems (2), Design topic (1)"), or "" for none.
+ * Leaves out rest, unknown kinds and items that ask for none, and merges items of one kind, so a calendar entry cannot
+ * name a day differently from Settings. Never throws on a damaged day.
+ */
+export function dayWorkWords(day) {
+  const totals = new Map();
+  for (const item of Array.isArray(day?.items) ? day.items : []) {
+    const kind = itemKind(item?.kind);
+    const n = kind && kind.key !== "rest" ? itemCount(item) : 0;
+    if (n > 0) totals.set(kind.key, (totals.get(kind.key) ?? 0) + n);
+  }
+  return [...totals].map(([key, n]) => {
+    const kind = ITEM_KINDS[key];
+    return kind.countable ? `${kind.label} (${n})` : kind.label;
+  }).join(", ");
+}
+
 // The week's day list, or [] for anything that is not one: weekPlan repairs `days`, but a caller can hold a week it has not.
 const daysOf = (week) => (Array.isArray(week?.days) ? week.days : []);
 

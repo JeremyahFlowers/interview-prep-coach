@@ -14,7 +14,7 @@ import { problemUrl, slugify } from "./catalog.js";
 import { quoteLines, fencedLines, inlineText } from "./markdown-text.js";
 import { patternIcon } from "./icons.js";
 import {
-  esc, fmtDate, NO_DAY, patternName, toast, offerUndo, outcomeOptions, outcomeLabel, downloadFile,
+  esc, fmtDate, NO_DAY, patternName, toast, offerUndo, outcomeOptions, outcomeLabel, downloadFile, DOWNLOADED_TOAST,
   showTopic,
 } from "./ui.js";
 import { wireBoardViewers, outcomeIcon } from "./chrome.js";
@@ -184,7 +184,7 @@ export function renderProblemDetail(root, store, actions) {
   root.querySelector("#problem-back").addEventListener("click", () => actions.switchTab("queue"));
   root.querySelector("#export-problem").addEventListener("click", () => {
     downloadFile(`${slugify(p.name) || FALLBACK_FILE_STEM}-${todayISO()}.md`, problemToMarkdown(state, p), "text/markdown");
-    toast("Downloaded.");
+    toast(DOWNLOADED_TOAST);
   });
   wireBoardViewers(root, store, boards);
   wireStartButtons(root, store, actions);

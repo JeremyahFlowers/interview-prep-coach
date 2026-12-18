@@ -79,6 +79,7 @@ const SHELL = [
   "./js/recommendation.js",
   "./js/runway.js",
   "./js/week.js",
+  "./js/calendar-file.js",
   "./js/sittings.js",
   "./js/week-history.js",
   "./js/adherence.js",
