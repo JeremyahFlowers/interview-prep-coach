@@ -31,7 +31,8 @@ import {
   todayISO, isCleanSolve, dayOf,
 } from "./logic.js";
 import { patternIcon } from "./icons.js";
-import { planAdherence, planLooksTooBig, nothingLoggedNote } from "./adherence.js";
+import { planAdherence, planLooksTooBig, nothingLoggedNote, lastWeekKept } from "./adherence.js";
+import { PUBLIC_REPO } from "./public-repo.js";
 import { weekConfigured } from "./week.js";
 import { runwayCheck, RUNWAY_NAMES_SHOWN, ATTEMPTS_PER_PATTERN } from "./runway.js";
 import { PAIR_ROUND_SITTINGS } from "./sittings.js";
@@ -296,6 +297,30 @@ function adherenceRowHtml(w) {
     </li>`;
 }
 
+/** The fixed title of a "finished a week" issue; exported so a later count of finishers can match it exactly. */
+export const KEPT_WEEK_ISSUE_TITLE = "Finished a week of the plan";
+
+/** The fixed issue body. No value from app state ever goes in it: the app has no tracker and sends nothing. */
+const KEPT_WEEK_ISSUE_BODY =
+  "I kept a full week of my Interview Prep Coach study plan.\n\nAdd anything you like here, or nothing. The app attached nothing to this issue: it has no tracker and sends no data.";
+
+/**
+ * The new-issue link on the public repo. Takes no argument, so nothing from the app can reach it. A function rather
+ * than a `*_URL` constant because the static build reads such names as paths the site must serve. Values use
+ * encodeURIComponent (%20), not URLSearchParams (+), since GitHub's handling of + is unverified.
+ *
+ * @returns {string}
+ */
+export function keptWeekIssueLink() {
+  return `${PUBLIC_REPO.link}/issues/new?title=${encodeURIComponent(KEPT_WEEK_ISSUE_TITLE)}&body=${encodeURIComponent(KEPT_WEEK_ISSUE_BODY)}`;
+}
+
+/** The kept-week line; its content never varies, so it is built once. */
+const KEPT_WEEK_LINE_HTML = `<p class="small" data-testid="adherence-kept-week">Your last full week met the plan.
+        If you'd like to say so in public, <a href="${esc(keptWeekIssueLink())}" target="_blank" rel="noopener noreferrer"
+        data-testid="adherence-kept-week-link" aria-label="Tell others on GitHub (opens a new issue on GitHub in a new tab)">tell others on GitHub</a>.
+        Nothing from the app goes with it.</p>`;
+
 /**
  * The card as markup. Pure, so it can be tested as a string.
  *
@@ -329,6 +354,7 @@ export function adherenceCardHtml(summary, configured) {
       <p data-testid="adherence-summary">You kept the plan in ${summary.kept} of the last
       ${plural(summary.judged, "full week")}.${run}</p>
       <ul class="adherence-list">${summary.weeks.map(adherenceRowHtml).join("")}</ul>
+      ${lastWeekKept(summary) ? KEPT_WEEK_LINE_HTML : ""}
       ${planLooksTooBig(summary) ? `
         <p data-testid="adherence-too-big">Most of these weeks fell short. The plan may be larger
         than your real week, and if it is, the plan is the thing to change, not you.

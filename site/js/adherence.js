@@ -202,6 +202,22 @@ function summarise(rows, savedStart, loggedWeeks = 0) {
 const fellShort = ({ judged, kept }) => judged >= ADHERENCE_MIN_WEEKS && kept / judged < TOO_BIG_BELOW;
 
 /**
+ * Whether the most recent judged week (kept or missed, in planAdherence's oldest-first order) was kept. An in-progress
+ * or not-started row is skipped, never counted. False for no judged week or an unreadable summary.
+ *
+ * @param {{weeks?: unknown}} summary an AdherenceSummary
+ * @returns {boolean}
+ */
+export function lastWeekKept(summary) {
+  const weeks = summary && summary.weeks;
+  if (!Array.isArray(weeks) || weeks.some((w) => w === null || typeof w !== "object")) return false;
+  for (let i = weeks.length - 1; i >= 0; i--) {
+    if (isJudged(weeks[i].status)) return weeks[i].status === "kept";
+  }
+  return false;
+}
+
+/**
  * Whether to suggest the plan is larger than the person's real week.
  *
  * Silent below ADHERENCE_MIN_WEEKS judged weeks: one bad week is not a pattern. Also silent until a judged week holds a
