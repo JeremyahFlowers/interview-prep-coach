@@ -51,7 +51,20 @@
     </div>
   </header>
   <nav id="tab-nav" class="tab-nav" aria-label="Sections" hidden></nav>
-  <main id="view-root" tabindex="-1"></main>
+  <!-- The build fills the marker with a short intro and the guides' interview-date form, so Home says what it is for and
+       lets a visitor start before the script loads (or with it off). app.js replaces the whole of <main> on its first
+       render, so with JavaScript on none of it is shown next to the app. In this source file <main> stays empty. -->
+  <main id="view-root" tabindex="-1">
+  <h2 data-testid="home-static-intro">Plan your weeks up to your interview</h2>
+  <p class="muted">Interview Prep Coach plans each week of practice up to your interview date, with no account, and keeps your plan in this browser.</p>
+  <noscript><p data-testid="home-static-noscript">The plan itself needs JavaScript, which is off in this browser. The free study guides linked below work without it.</p></noscript>
+  <form class="card guide-date-form" method="get" action="./" data-testid="guide-date-form">
+    <label for="guide-date-input">Your interview date</label>
+    <input type="date" id="guide-date-input" name="interview" required data-testid="guide-date-input" />
+    <button type="submit" data-testid="guide-date-submit">Plan my weeks</button>
+    <p class="muted">Opens the coach with this date filled in, ready to plan each week up to it. No account: your plan is kept in this browser.</p>
+  </form>
+  </main>
   <!-- Outside <main> on purpose: every view swap replaces <main>, so a footer in here is never removed. The build
        fills this element with the one support link (scripts/lib/support-footer.mjs), so it shows without JS; app.js then
        repaints the same single link (js/support-link.js). In this source file it stays hidden and empty. -->

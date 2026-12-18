@@ -42,6 +42,9 @@
     </div>
   </header>
   <nav id="tab-nav" class="tab-nav" aria-label="Sections" hidden></nav>
+  <!-- The build fills the marker with a short intro and the guides' interview-date form, so Home says what it is for and
+       lets a visitor start before the script loads (or with it off). app.js replaces the whole of <main> on its first
+       render, so with JavaScript on none of it is shown next to the app. In this source file <main> stays empty. -->
   <main id="view-root" tabindex="-1"></main>
   <!-- Outside <main> on purpose: every view swap replaces <main>, so a footer in here is never removed. The build
        fills this element with the one support link (scripts/lib/support-footer.mjs), so it shows without JS; app.js then
