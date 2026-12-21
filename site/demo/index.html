@@ -27,7 +27,10 @@
     <span id="channel-badge" class="channel-badge" hidden></span>
     <!-- Search is the fastest way to anything in the app, so it gets the
          centre of the header and a real input rather than an icon that opens
-         a dialog. Typing into it is the whole interaction. -->
+         a dialog. Typing into it is the whole interaction. Without JavaScript the
+         build hides this box and the shortcut hint
+         (scripts/lib/home-noscript-hide.mjs), because neither works without
+         the app. -->
     <div class="topbar-search">
       <input id="search-input" class="search-input" type="search" autocomplete="off"
              placeholder="Search problems, patterns, topics…" aria-label="Search"
