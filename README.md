@@ -8,6 +8,7 @@ Everything in the app is free and stays free.
 
 - [Open the app](https://jeremyahflowers.github.io/interview-prep-coach/)
 - [Try it with made-up data](https://jeremyahflowers.github.io/interview-prep-coach/demo/)
+- [What's new](https://jeremyahflowers.github.io/interview-prep-coach/whats-new.html)
 - [Star the repo on GitHub](https://github.com/JeremyahFlowers/interview-prep-coach)
 - [Support this project](https://github.com/sponsors/JeremyahFlowers)
 
