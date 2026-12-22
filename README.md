@@ -32,3 +32,7 @@ Everything in the app is free and stays free.
 - [Sliding Window pattern for coding interviews](guides/sliding-window-pattern.md)
 - [Graph Traversal pattern for coding interviews](guides/graphs-bfs-dfs-pattern.md)
 - [Binary search pattern for coding interviews](guides/binary-search-pattern.md)
+
+## Runnable code samples
+
+- [spaced-repetition: Leitner boxes per problem, rolled up by pattern](https://jeremyahflowers.github.io/interview-prep-coach/articles/spaced-repetition/)
