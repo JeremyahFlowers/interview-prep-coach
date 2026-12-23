@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>four-week-plan: what to practise in a four-week coding interview run-up · Interview Prep Coach</title>
+  <meta name="description" content="A small Node.js folder (built-ins only, no install step) that prints, week by week, what the app&#39;s own rule says to practise in a four-week coding interview run-up, and whether four weeks is enough: yes if you are sharp, 2 weeks short if you are rusty, 8 weeks short if you are new to data structures and algorithms." />
+  <link rel="canonical" href="https://jeremyahflowers.github.io/interview-prep-coach/articles/four-week-plan/" />
+  <link rel="stylesheet" href="../../styles.css" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Interview Prep Coach" />
+  <meta property="og:title" content="four-week-plan: what to practise in a four-week coding interview run-up · Interview Prep Coach" />
+  <meta property="og:description" content="A small Node.js folder (built-ins only, no install step) that prints, week by week, what the app&#39;s own rule says to practise in a four-week coding interview run-up, and whether four weeks is enough: yes if you are sharp, 2 weeks short if you are rusty, 8 weeks short if you are new to data structures and algorithms." />
+  <meta property="og:url" content="https://jeremyahflowers.github.io/interview-prep-coach/articles/four-week-plan/" />
+  <meta property="og:image" content="https://jeremyahflowers.github.io/interview-prep-coach/og/articles-four-week-plan-index.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:alt" content="four-week-plan: what to practise in a four-week coding interview run-up" />
+</head>
+<body>
+  <main class="page-read" data-testid="sample-page">
+    <h1>four-week-plan: what to practise in a four-week coding interview run-up</h1>
+    <p>A small Node.js folder (built-ins only, no install step) that prints, week by week, what the app&#39;s own rule says to practise in a four-week coding interview run-up, and whether four weeks is enough: yes if you are sharp, 2 weeks short if you are rusty, 8 weeks short if you are new to data structures and algorithms.</p>
+    <ul data-testid="sample-links">
+      <li><a href="../../" data-testid="sample-app-link">Open Interview Prep Coach</a>, the app that uses this rule for its own schedule.</li>
+      <li><a href="plan.mjs" data-testid="sample-source-link">Read plan.mjs</a>, the script that prints the example.</li>
+      <li><a href="README.md" data-testid="sample-readme-link">Read the README</a> beside it.</li>
+    </ul>
+<section>
+<h2>Commands</h2>
+<p>Run from anywhere. Needs Node 22 or newer. The script never reads a clock, so output is the same on every run and in any <code>TZ</code>.</p>
+<table>
+<thead><tr><th>Command</th><th>Expected</th><th>Exit</th></tr></thead>
+<tbody>
+<tr><td><code>node plan.mjs</code></td><td>Four week rows from 2026-12-28 for <code>rusty</code>, then <code>Verdict: 2 weeks short.</code></td><td>0</td></tr>
+<tr><td><code>node plan.mjs --start=2026-12-28 --from=rusty</code></td><td>Same text as above</td><td>0</td></tr>
+<tr><td><code>node plan.mjs --from=sharp</code></td><td>The same four rows, then <code>Verdict: enough.</code></td><td>0</td></tr>
+<tr><td><code>node plan.mjs --from=new --interview=2027-03-22</code></td><td>Twelve week rows, then <code>Verdict: enough.</code></td><td>0</td></tr>
+<tr><td><code>node plan.mjs --start=2026-02-30</code></td><td>Message and usage on stderr, nothing on stdout</td><td>2</td></tr>
+<tr><td><code>node plan.mjs --from=expert</code></td><td>Message and usage on stderr, nothing on stdout</td><td>2</td></tr>
+</tbody>
+</table>
+<p>Options, all optional: <code>--start=YYYY-MM-DD</code> (default 2026-12-28), <code>--interview=YYYY-MM-DD</code> (default 28 days after the start; it must be after the start and at most 728 days after it) and <code>--from=sharp|rusty|new</code> (default <code>rusty</code>, the app&#39;s own default). An empty value is an error.</p>
+</section>
+<section>
+<h2>The phase rule</h2>
+<table>
+<thead><tr><th>Phase</th><th>When it applies</th></tr></thead>
+<tbody>
+<tr><td>Foundations</td><td>Less than 40% of the run-up has passed. One pattern at a time.</td></tr>
+<tr><td>Mixed practice</td><td>From 40% up to 75%. Patterns interleaved.</td></tr>
+<tr><td>Simulation</td><td>From 75%, and always in the last two weeks. Random, timed, spoken aloud.</td></tr>
+</tbody>
+</table>
+<p>For a 28-day run-up that is Foundations on days 0 to 11, Mixed practice on days 12 and 13, and Simulation from day 14 on. So the first half of four weeks is foundations, the last two weeks are simulation, and mixed practice is only a day or two. That is what the app does today and this page shows it as it is. Days are counted from the start day; the interview day itself is the event and gets no row. A week can hold two or three phases, and the row names each one and the day it starts.</p>
+</section>
+<section>
+<h2>Is four weeks enough</h2>
+<table>
+<thead><tr><th>Starting point</th><th>Weeks needed</th><th>Four weeks</th></tr></thead>
+<tbody>
+<tr><td>Currently sharp</td><td>3</td><td>enough</td></tr>
+<tr><td>Done this before, gone rusty</td><td>6</td><td>2 weeks short</td></tr>
+<tr><td>New to data structures and algorithms</td><td>12</td><td>8 weeks short</td></tr>
+</tbody>
+</table>
+<p>The run-up counts in whole weeks, rounded up, the way the app counts the weeks until an interview. The weeks needed are the app&#39;s own table, not a measurement. A shorter run-up is not made longer by compressing it.</p>
+</section>
+<section>
+<h2>Files</h2>
+<table>
+<thead><tr><th>File</th><th>Responsibility</th></tr></thead>
+<tbody>
+<tr><td><code>plan.mjs</code></td><td>Composition root; the only file that reads <code>process</code>.</td></tr>
+<tr><td><code>src/cli.mjs</code></td><td>Flags, defaults, exit codes (0 ok, 2 bad input), running the pipeline.</td></tr>
+<tr><td><code>src/phases.mjs</code></td><td>The phase rule and its thresholds, passed in as a value.</td></tr>
+<tr><td><code>src/weeks.mjs</code></td><td>Week rows and the verdict. Depends on a &quot;phase on this day&quot; function, not on the rule.</td></tr>
+<tr><td><code>src/starting-points.mjs</code></td><td>The three starting points and the weeks each needs.</td></tr>
+<tr><td><code>src/report.mjs</code></td><td>Turns the rows and verdict into text.</td></tr>
+<tr><td><code>src/days.mjs</code></td><td>Real-day check and day arithmetic in UTC.</td></tr>
+<tr><td><code>src/errors.mjs</code>, <code>src/types.mjs</code></td><td>Typed error; JSDoc shapes.</td></tr>
+<tr><td><code>test/</code></td><td><code>node:test</code> tests, including <code>integration/entry.test.mjs</code>, which runs the script under two time zones.</td></tr>
+</tbody>
+</table>
+<p>Run the folder&#39;s own tests from inside it:</p>
+<pre><code>node --test &#39;test/*.test.mjs&#39; &#39;test/integration/*.test.mjs&#39;</code></pre>
+</section>
+  </main>
+<footer id="support-footer" class="support-footer"><a href="https://github.com/sponsors/JeremyahFlowers" target="_blank" rel="noopener noreferrer" data-testid="support-link">Support this project</a></footer>
+</body>
+</html>

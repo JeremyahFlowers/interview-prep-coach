@@ -36,3 +36,4 @@ Everything in the app is free and stays free.
 ## Runnable code samples
 
 - [spaced-repetition: Leitner boxes per problem, rolled up by pattern](https://jeremyahflowers.github.io/interview-prep-coach/articles/spaced-repetition/)
+- [four-week-plan: what to practise in a four-week coding interview run-up](https://jeremyahflowers.github.io/interview-prep-coach/articles/four-week-plan/)
